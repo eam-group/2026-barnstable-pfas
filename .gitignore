@@ -1,4 +1,4 @@
-# History files
+## History files
 .Rhistory
 .Rapp.history
 
@@ -31,4 +31,4 @@
 .Renviron
 
 # data directory
-data/
+# data/
