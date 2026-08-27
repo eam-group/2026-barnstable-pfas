@@ -19,6 +19,8 @@ library(here)
 library(readxl)
 library(ggplot2)
 
+color_pal <- c("#0B1D51", "#725CAD", "#8CCDEB", "#FFE3A9", "#f5f1e9")
+
 #---- load data ----
 
 data <- read_csv(here::here("data/Lab Data for GIS.csv")) 
@@ -69,6 +71,7 @@ stats_by_family <- data_long %>%
             max = max(Result),
             .groups = "drop")
 
+
 stats_by_town <- data_long %>%
   group_by(Town, Family, param_abbrev) %>%
   summarize(n_samples = n(),
@@ -83,3 +86,38 @@ stats_by_town <- data_long %>%
 
 
 #---- boxplots----
+#PFAS
+ggplot() + 
+  geom_boxplot(data = subset(data_long, Family == "PFAS" & is.na(Flag)),
+               aes(x = Town, y = Result),
+               outliers = F) + 
+  geom_hline(data = subset(data_long, Family == "PFAS" & is.na(Flag)),
+             aes(yintercept = fed_threshold),
+             color = color_pal[1],
+             linewidth = 1.2) +
+  geom_hline(data = subset(data_long, Family == "PFAS" & is.na(Flag)),
+             aes(yintercept = ma_threshold),
+             color = color_pal[2],
+             linewidth = 1.2) +
+  theme_bw() + 
+  facet_wrap(~param_abbrev, scales = "free_y") + 
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1),
+        strip.background = element_rect(fill = color_pal[5]))
+
+#VOC
+ggplot() + 
+  geom_boxplot(data = subset(data_long, Family == "VOC" & is.na(Flag)),
+               aes(x = Town, y = Result),
+               outliers = F) + 
+  theme_bw() + 
+  facet_wrap(~param_abbrev, scales = "free_y") + 
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+#Well
+ggplot() + 
+  geom_boxplot(data = subset(data_long, Family == "Routine Well Test" & is.na(Flag)),
+               aes(x = Town, y = Result),
+               outliers = F) + 
+  theme_bw() + 
+  facet_wrap(~param_abbrev, scales = "free_y") + 
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
