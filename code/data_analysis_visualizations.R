@@ -164,6 +164,36 @@ ggplot() +
 ggsave("output/boxplot_well.jpg", width = 8, height = 7, dpi = 200)
 
 
+#----pfo_ vs conductance----
+data_4_wide_figs <- data_long %>% 
+  filter(param_abbrev %in% c("PFOS", "PFOA", "Conductance")) %>%
+  filter(!is.na(Result)) %>%
+  filter(is.na(Flag)) %>%
+  group_by(param_abbrev, date, time, Town, sample_loc) %>%
+  summarize(Result = mean(Result),
+            .groups = "drop") %>% 
+  pivot_wider(id_cols = c("Town", "date", "time", "sample_loc"),
+              names_from = "param_abbrev",
+              values_from = "Result") %>%
+  filter(!is.na(Conductance))
+
+ggplot() +
+  geom_point(data = data_4_wide_figs, aes(x = Conductance, y = PFOA, fill = Town),
+             shape = 21, size = 2) + 
+  theme_bw() +
+  scale_y_log10() + 
+  scale_x_log10() +
+  viridis::scale_fill_viridis(discrete = T)
+
+
+ggplot() +
+  geom_point(data = data_4_wide_figs, aes(x = Conductance, y = PFOS, fill = Town),
+             shape = 21, size = 2) + 
+  theme_bw() +
+  scale_y_log10() + 
+  scale_x_log10() +
+  viridis::scale_fill_viridis(discrete = T)
+
 # ---- pca analysis ----
 # keep variables majority of obs
 keep_list <- stats_by_family |>
@@ -399,3 +429,4 @@ tm_shape(data_sf) +
   tm_polygons("mean_Conductance")
 
 # can do more digging if matt wants to go in this direction more
+
