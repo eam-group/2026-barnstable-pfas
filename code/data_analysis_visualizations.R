@@ -18,22 +18,36 @@ library(stringr)
 library(here)
 library(readxl)
 library(ggplot2)
+library(NADA) # look into NADA2?
+library(ggcorrplot)
+library(factoextra)
+library(sf)
+library(tmap)
 
+
+# set color palette
 color_pal <- c("#0B1D51", "#725CAD", "#8CCDEB", "#FFE3A9", "#f5f1e9")
 
+
 #---- load data ----
+# lab data
+data <- read_csv(here::here("data", "Lab Data for GIS.csv")) 
 
-data <- read_csv(here::here("data/Lab Data for GIS.csv")) 
-
-meta <- read_xlsx(here::here("data/Barnstable Water Quality notes.xlsx")) %>%
+# metadata
+meta <- read_xlsx(here::here("data", "Barnstable Water Quality notes.xlsx")) %>%
   #total coliform is making things difficult and it doesn't seem like Matt wanted to include it anyway
-  filter(`Suggested Abbrev` != "Total Coliform")
+  filter(`Suggested Abbrev` != "Total Coliform") %>%
+  select(-`...6`)
 
 #--- reformat data ----
 #pivot from wide data to long data - did not remove
 data_long <- data %>%
-  mutate(across(any_of(meta$`Name in .csv`), as.character)) %>%
-  select(`Client ID`, `Sample Location Name`, Town, State, Resample, `Sample Date`,
+  mutate(across(any_of(meta$`Name in .csv`), as.character),
+         sample_id = str_pad(as.character(seq(1, dim(data)[1], 1)),
+                             width = 4,
+                             side = "left",
+                             pad = "0")) %>%
+  select(`Client ID`, `Sample Location Name`, sample_id, Town, State, Resample, `Sample Date`,
          `Sample Time`, any_of(meta$`Name in .csv`)) %>%
   pivot_longer(cols = any_of(meta$`Name in .csv`),
                names_to = "Parameter_full",
@@ -47,7 +61,9 @@ data_long <- data %>%
   mutate(Flag = ifelse(Result == "ND", "ND", NA),
          #warning is for pH which has an MDL of NA
          Result = ifelse(Result == "ND", as.character(0.5*as.numeric(`Reporting Limit/MDL`)), Result),
-         Result = as.numeric(Result)) %>%
+         Result = as.numeric(Result),
+         Town = case_when(sample_id == "0325" & is.na(Town) ~ "Mashpee", # fill in sample with missing town
+                          .default = Town)) %>%
   rename(client_ID = `Client ID`,
          sample_loc = `Sample Location Name`,
          date = `Sample Date`,
@@ -57,12 +73,20 @@ data_long <- data %>%
          fed_threshold = `Federal threshold`,
          ma_threshold = `MA state threshold`)
 
+# check
+length(unique(data_long$sample_id))
+# 343 unique values, was originally 359
+# sample_id = 0002 was dropped b/c no all values were na
+length(unique(data$Town)) # 16 unique towns but this includes na value
+length(unique(data_long$Town)) # 15 unique towns b/c na value was fixed
+
 
 #---- stats table----
 stats_by_family <- data_long %>%
   group_by(Family, param_abbrev) %>%
   summarize(n_samples = n(),
             n_nds = sum(Flag == "ND", na.rm = T),
+            perc_nds = round(n_nds/n_samples * 100, 1),
             min = min(Result),
             quant_25 = quantile(Result, 0.25),
             median = median(Result),
@@ -76,6 +100,7 @@ stats_by_town <- data_long %>%
   group_by(Town, Family, param_abbrev) %>%
   summarize(n_samples = n(),
             n_nds = sum(Flag == "ND", na.rm = T),
+            perc_nds = round(n_nds/n_samples * 100, 1),
             min = min(Result),
             quant_25 = quantile(Result, 0.25),
             median = median(Result),
@@ -85,7 +110,7 @@ stats_by_town <- data_long %>%
             .groups = "drop")
 
 
-#---- boxplots----
+#---- boxplots ----
 #PFAS
 ggplot() + 
   geom_boxplot(data = subset(data_long, Family == "PFAS" & is.na(Flag)),
@@ -121,3 +146,233 @@ ggplot() +
   theme_bw() + 
   facet_wrap(~param_abbrev, scales = "free_y") + 
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+
+# ---- pca analysis ----
+# keep variables majority of obs
+keep_list <- stats_by_family |>
+  select(param_abbrev, perc_nds) |>
+  filter(perc_nds < 95) |>
+  select(param_abbrev)
+
+# data for pca
+# leave out nc values for now
+data_long_pca <- data_long |>
+  filter(param_abbrev %in% keep_list$param_abbrev) |>
+  filter(is.na(Flag)) |>
+  select(sample_id, Town, Result, param_abbrev) |>
+  mutate(Result_log10 = log10(Result))
+
+# check original result distributions
+ggplot() +
+  geom_density(data = data_long_pca,
+           mapping = aes(x = Result)) +
+  facet_wrap(~param_abbrev,
+             scale = "free")
+# without log10 transform many are skewed to the left
+
+# check log10(result) distribution
+ggplot() +
+  geom_density(data = data_long_pca,
+               mapping = aes(x = Result_log10)) +
+  facet_wrap(~param_abbrev,
+             scale = "free")
+# skew is still slightly there but much more normal
+
+# make data wide for pca
+data_wide_pca <- data_long_pca |>
+  select(sample_id, param_abbrev, Result_log10) |>
+  pivot_wider(id_cols = sample_id,
+              names_from = param_abbrev,
+              values_from = Result_log10)
+
+# check for complete rows
+sum(complete.cases(data_wide_pca)) # 0 complete rows...
+nrow(data_wide_pca) # 325
+mean(complete.cases(data_wide_pca)) # 0
+# this won't work because we don't have any complete rows
+
+# need to narrow down parameters more so we have complete rows
+# make a second to keep list
+keep_list_v2 <- c("Conductance", "Nitrate", "pH", "PFOS", "PFOA")
+# picking these based on a quick look at which parameters look most complete
+# could dig into this more and/or try different combinations
+
+# make data wide again
+data_wide_pca_v2 <- data_long_pca |>
+  select(sample_id, Town, param_abbrev, Result_log10) |>
+  filter(param_abbrev %in% keep_list_v2) |>
+  pivot_wider(id_cols = sample_id:Town,
+              names_from = param_abbrev,
+              values_from = Result_log10)
+
+# check for complete rows
+sum(complete.cases(data_wide_pca_v2)) # 86 complete rows...
+nrow(data_wide_pca_v2) # 319
+mean(complete.cases(data_wide_pca_v2)) # 0.2695925
+
+# explore data first
+test = data_wide_pca_v2 |> na.omit() |> select(-sample_id, -Town)
+data_corr_matrix <- cor(scale(test))
+ggcorrplot(data_corr_matrix,
+           hc.order = TRUE,
+           type = "lower",
+           lab = TRUE)
+# pfos and pfoa look most correlated with conductance
+
+# final data tidying
+data_wide_pca_fin <- data_wide_pca_v2 |>
+  na.omit()
+
+# check
+unique(data_wide_pca_fin$Town)
+
+# pca analysis
+barnstable_pca_fit <- prcomp(x = data_wide_pca_fin |> select(-sample_id, -Town),
+                             center = TRUE,
+                             scale. = TRUE)
+# center = TRUE subtracts the mean
+# scale. = TRUE divides by the standard deviation
+# this will make all chem data have same scale
+
+# pca fit summary
+summary(barnstable_pca_fit)
+# first and second components combined explain 55% of total variance
+(barnstable_pca_fit$sdev^2) / sum(barnstable_pca_fit$sdev^2) * 100
+# incremental (non-cumulative) variance explained for each component
+
+# pca plot
+# plot(barnstable_pca_fit)
+biplot(barnstable_pca_fit)
+# similar to cor plot - pfos and pfoa are correlated b/c in same direction
+# conductance is in a similar direction to pfos and pfoa so correlated with those
+# since conductance is closer to the origin it is not represented by components
+# as arrows that are longer in the plot (e.g., pfoa)
+# arrows at 90deg from each other have little or no correlation (e.g., ph and nitrate)
+
+# prettier pca plot
+fviz_pca_var(barnstable_pca_fit,
+             col.var = "black",
+             repel = TRUE,
+             title = "")
+# fviz_cos2(barnstable_pca_fit,
+#           choice = "var",
+#           axes = 1:2)
+
+# 
+fviz_pca_var(barnstable_pca_fit,
+             col.var = "cos2",
+             gradient.cols = rev(c(color_pal[1], color_pal[3], color_pal[5])),
+             repel = TRUE,
+             title = "")
+# higher the cos2 value, the better the parameter is represented in the components
+# pfoa and pfos are better respresented compared to ph
+# i'm not sure why conductance is getting dropped in this plot
+
+# pca plot by town
+# fviz_pca_ind(barnstable_pca_fit,
+#              geom.ind = "point", # points only, no labels
+#              col.ind = data_wide_pca_fin$Town, # color by town
+#              palette = "jco", # colourblind-safe journal palette
+#              addEllipses = TRUE, # concentration ellipses
+#              legend.title = "")
+# this plot isn't all that helpful b/c there are 15 towns...
+
+
+# can do more digging if matt wants to go in this direction more
+
+
+# ---- plot pfoa and pfos vs conductance? ----
+
+
+
+
+# ---- ros analysis ----
+# ros stands for regression on ordered statistics
+# use this when there are lots of non-detects
+# rather than using a hard mdl/2 it will use the observed distribution to infer
+# where each non-detect observation probably belongs
+
+# data for ros
+data_long_ros <- data_long |>
+  select(sample_id, Town, Result:Flag) |>
+  mutate(censored = case_when(Flag == "ND" ~ TRUE,
+                              .default = FALSE))
+
+# ros analysis
+barnstable_ros <- NADA::ros(obs = data_long_ros$Result,
+                            censored = data_long_ros$censored)
+# noting "80% censored -- Results are tenuous"
+
+# add estimate in
+data_long_ros$estimated <- barnstable_ros$modeled
+
+# compare updated samples only
+data_long_ros_nds_updated <- data_long_ros |>
+  mutate(Result_updated = case_when(Flag == "ND" ~ estimated,
+                                    .default = Result)) |>
+  filter(censored == "TRUE") |>
+  select(sample_id, param_abbrev, Result, Result_updated) |>
+  pivot_longer(cols = c(Result, Result_updated),
+               names_to = "result_type",
+               values_to = "result")
+
+# density plot
+# ggplot(data_long_ros_nds_updated,
+#        mapping = aes(x = result, color = result_type)) +
+#   geom_density(na.rm = TRUE) +
+#   facet_wrap(~ param_abbrev, scales = "free") +
+#   theme_classic() +
+#   labs(x = "Result",
+#        y = "Density",
+#        color = "Result")
+
+# boxplot
+# ggplot(data_long_ros_nds_updated,
+#        mapping = aes(x = param_abbrev, y = result, color = result_type)) +
+#   geom_boxplot(na.rm = TRUE) +
+#   theme_classic() +
+#   labs(x = "Result",
+#        y = "Parameter",
+#        color = "Result")
+
+# plots are hard to really see but updated results look much larger than mdl/2
+# not really sure if this is what matt was wanting here so going to stop for now
+
+
+# ---- mapping ----
+# matt said not to focus on this but did a little exploration
+# load in town boundary data
+town_bounds_sf <- sf::st_read(dsn = here::here("data", "spatial_data", "TOWNSSURVEY_POLYM.shp"))
+
+# check
+sf::st_crs(town_bounds_sf) # epsg = 26986 nad83 ma mainland
+
+# join spatial data
+data_sf <- data_long |>
+  filter(is.na(Flag)) |>
+  select(sample_id, Town, param_abbrev, Result) |>
+  filter(param_abbrev %in% keep_list_v2) |>
+  pivot_wider(id_cols = sample_id:Town,
+              names_from = param_abbrev,
+              values_from = Result) |>
+  na.omit() |>
+  mutate(TOWN = str_to_upper(Town)) |>
+  group_by(TOWN) |>
+  summarize(mean_Conductance = mean(Conductance),
+            mean_Nitrate = mean(Nitrate),
+            mean_pH = mean(pH),
+            mean_PFOS = mean(PFOS),
+            mean_PFOA = mean(PFOA)) |>
+  left_join(town_bounds_sf, by = "TOWN") |>
+  st_as_sf(sf_column_name = "geometry")
+
+# plot mean pfos
+tm_shape(data_sf) +
+  tm_polygons("mean_PFOS")
+
+# plot mean conductance
+tm_shape(data_sf) +
+  tm_polygons("mean_Conductance")
+
+# can do more digging if matt wants to go in this direction more
