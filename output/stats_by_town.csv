@@ -1,0 +1,1231 @@
+Town,Family,param_abbrev,n_samples,n_nds,perc_nds,min,quant_25,median,mean,quant_75,max
+Barnstable,PFAS,11Cl-PF3OUDS,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,PFAS,9Cl-PF3ONS,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,PFAS,ADONA,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,PFAS,HFPO-DA,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,PFAS,NETFOSAA,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,PFAS,NMEFOSAA,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,PFAS,PFAS6 (Sum),50,33,66,0.25,0.25,0.25,2.2866,2.7499999999999996,36.6
+Barnstable,PFAS,PFBS,50,22,44,0.25,0.25,0.6415,1.2493,1.4124999999999999,7.22
+Barnstable,PFAS,PFDA,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,PFAS,PFDoA,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,PFAS,PFHpA,50,31,62,0.25,0.25,0.25,0.6276,0.8644999999999999,2.64
+Barnstable,PFAS,PFHxA,50,28,56,0.25,0.25,0.25,1.16228,1.9,5.34
+Barnstable,PFAS,PFHxS,50,28,56,0.25,0.25,0.25,0.82224,1.0875,3.52
+Barnstable,PFAS,PFNA,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,PFAS,PFOA,50,22,44,0.25,0.25,0.75,1.1194,1.47,5.53
+Barnstable,PFAS,PFOS,50,31,62,0.25,0.25,0.25,1.52894,1.0725000000000002,34
+Barnstable,PFAS,PFTeA,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,PFAS,PFTrDA,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,PFAS,PFUnA,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,Routine Well Test,Conductance,50,0,0,66.6,145.5,186,237.726,262.5,730
+Barnstable,Routine Well Test,Copper,47,32,68.1,0.05,0.05,0.05,0.13693617021276597,0.1195,1.41
+Barnstable,Routine Well Test,Iron,47,28,59.6,0.05,0.05,0.05,0.6415744680851064,0.167,18
+Barnstable,Routine Well Test,Manganese,47,36,76.6,0.0125,0.0125,0.0125,0.060265957446808516,0.0125,1.1
+Barnstable,Routine Well Test,Nitrate,50,5,10,0.05,0.2375,0.8540000000000001,1.50396,2.2649999999999997,8.9
+Barnstable,Routine Well Test,Sodium,47,0,0,6.12,13.45,16.3,22.667872340425532,26.5,100
+Barnstable,Routine Well Test,pH,50,0,0,5.49,5.9,6.09,6.1646,6.327499999999999,7.53
+Barnstable,VOC,"1,1,1,2-Tetrachloroethane",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,"1,1,1-Trichloroethane",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,"1,1,2,2-Tetrachloroethane",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,"1,1,2-Trichloroethane",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,"1,1-Dichloroethane",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,"1,1-Dichloroethylene",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,"1,1-Dichloropropene",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,"1,2,3-Trichlorobenzene",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,"1,2,3-Trichloropropane",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,"1,2,4-Trichlorobenzene",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,"1,2,4-Trimethylbenzene",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,"1,2-Dichloroethane",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,"1,2-Dichloropropane",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,"1,3,5-Trimethylbenzene",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,"1,3-Dichloropropane",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,"1,3-Dichloropropene",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,"2,2-Dichloropropane",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Benzene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Bromobenzene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Bromochloromethane,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Bromodichloromethane,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Bromoform,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Bromomethane,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Carbon Tetrachloride,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Chlorodibromomethane,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Chloroethane,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Chloroform,47,36,76.6,0.25,0.25,0.25,0.5402127659574468,0.25,4.16
+Barnstable,VOC,Chloromethane,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,"Cis-1,2-Dichloroethylene",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Dibromomethane,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Dichlorodifluoromethane,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Dichloromethane,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Ethylbenzene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Fluorotrichloromethane,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Hexachlorobutadiene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Isopropylbenzene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,M-Dichlorobenzene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Methyl Tertiary Butyl Ether,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Monochlorobenzene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,N-Butylbenzene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,N-Propylbenzene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Naphthalene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,O-Chlorotoluene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,O-Dichlorobenzene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,P-Chlorotoluene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,P-Isopropyltoluene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Para-Dichlorobenzene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Sec-Butylbenzene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Styrene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Tert-Butylbenzene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Tetrachloroethylene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Toluene,47,46,97.9,0.25,0.25,0.25,0.27574468085106385,0.25,1.46
+Barnstable,VOC,"Trans-1,2-Dichloroethylene",47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Trichloroethylene,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Vinyl Chloride,47,47,100,0.25,0.25,0.25,0.25,0.25,0.25
+Barnstable,VOC,Xylenes (Total),47,46,97.9,0.25,0.25,0.25,0.25638297872340426,0.25,0.55
+Bourne,PFAS,11Cl-PF3OUDS,6,6,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,PFAS,9Cl-PF3ONS,6,6,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,PFAS,ADONA,6,6,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,PFAS,HFPO-DA,6,6,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,PFAS,NETFOSAA,6,6,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,PFAS,NMEFOSAA,6,6,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,PFAS,PFAS6 (Sum),6,5,83.3,0.25,0.25,0.25,0.9866666666666667,0.25,4.67
+Bourne,PFAS,PFBS,6,4,66.7,0.25,0.25,0.25,0.5173333333333333,0.5755,1.42
+Bourne,PFAS,PFDA,6,6,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,PFAS,PFDoA,6,6,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,PFAS,PFHpA,6,4,66.7,0.25,0.25,0.25,0.558,0.6985,1.5
+Bourne,PFAS,PFHxA,6,4,66.7,0.25,0.25,0.25,1.0033333333333334,1.06,3.69
+Bourne,PFAS,PFHxS,6,5,83.3,0.25,0.25,0.25,0.3595,0.25,0.907
+Bourne,PFAS,PFNA,6,6,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,PFAS,PFOA,6,3,50,0.25,0.25,0.845,1.4116666666666666,1.5675,4.67
+Bourne,PFAS,PFOS,6,4,66.7,0.25,0.25,0.25,0.614,0.5905,1.98
+Bourne,PFAS,PFTeA,6,6,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,PFAS,PFTrDA,6,6,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,PFAS,PFUnA,6,6,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,Routine Well Test,Conductance,6,0,0,100,150,200,233.33333333333334,242.5,510
+Bourne,Routine Well Test,Copper,6,4,66.7,0.05,0.05,0.05,0.09166666666666667,0.12499999999999999,0.2
+Bourne,Routine Well Test,Iron,6,2,33.3,0.05,0.0675,0.12,1.8016666666666667,0.4575,9.9
+Bourne,Routine Well Test,Manganese,6,3,50,0.0125,0.0125,0.028749999999999998,0.05725,0.06449999999999999,0.19
+Bourne,Routine Well Test,Nitrate,6,1,16.7,0.05,0.2525,0.465,0.6849999999999999,0.6025,2.3
+Bourne,Routine Well Test,Sodium,6,0,0,9.7,14.5,19,29.116666666666667,29.5,81
+Bourne,Routine Well Test,pH,6,0,0,5.4,5.950000000000001,6.3,6.233333333333333,6.65,6.8
+Bourne,VOC,"1,1,1,2-Tetrachloroethane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"1,1,1-Trichloroethane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"1,1,2,2-Tetrachloroethane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"1,1,2-Trichloroethane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"1,1-Dichloroethane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"1,1-Dichloroethylene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"1,1-Dichloropropene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"1,2,3-Trichlorobenzene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"1,2,3-Trichloropropane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"1,2,4-Trichlorobenzene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"1,2,4-Trimethylbenzene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"1,2-Dichloroethane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"1,2-Dichloropropane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"1,3,5-Trimethylbenzene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"1,3-Dichloropropane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"1,3-Dichloropropene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"2,2-Dichloropropane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Benzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Bromobenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Bromochloromethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Bromodichloromethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Bromoform,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Bromomethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Carbon Tetrachloride,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Chlorodibromomethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Chloroethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Chloroform,5,2,40,0.25,0.25,0.98,0.896,1.3,1.7
+Bourne,VOC,Chloromethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"Cis-1,2-Dichloroethylene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Dibromomethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Dichlorodifluoromethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Dichloromethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Ethylbenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Fluorotrichloromethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Hexachlorobutadiene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Isopropylbenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,M-Dichlorobenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Methyl Tertiary Butyl Ether,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Monochlorobenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,N-Butylbenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,N-Propylbenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Naphthalene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,O-Chlorotoluene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,O-Dichlorobenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,P-Chlorotoluene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,P-Isopropyltoluene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Para-Dichlorobenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Sec-Butylbenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Styrene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Tert-Butylbenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Tetrachloroethylene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Toluene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,"Trans-1,2-Dichloroethylene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Trichloroethylene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Vinyl Chloride,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Bourne,VOC,Xylenes (Total),5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,PFAS,11Cl-PF3OUDS,17,17,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,PFAS,9Cl-PF3ONS,17,17,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,PFAS,ADONA,17,17,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,PFAS,HFPO-DA,17,17,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,PFAS,NETFOSAA,17,17,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,PFAS,NMEFOSAA,17,17,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,PFAS,PFAS6 (Sum),17,12,70.6,0.25,0.25,0.25,3.1376470588235295,2.46,17
+Brewster,PFAS,PFBS,17,10,58.8,0.25,0.25,0.25,1.668294117647059,2.35,7.81
+Brewster,PFAS,PFDA,17,17,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,PFAS,PFDoA,17,17,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,PFAS,PFHpA,17,11,64.7,0.25,0.25,0.25,0.8911764705882352,1.12,3.5
+Brewster,PFAS,PFHxA,17,12,70.6,0.25,0.25,0.25,1.4583529411764706,0.792,8.81
+Brewster,PFAS,PFHxS,17,12,70.6,0.25,0.25,0.25,0.6923529411764706,1.32,2.15
+Brewster,PFAS,PFNA,17,15,88.2,0.25,0.25,0.25,0.4093529411764706,0.25,2.56
+Brewster,PFAS,PFOA,17,10,58.8,0.25,0.25,0.25,1.9328235294117646,2.46,8.29
+Brewster,PFAS,PFOS,17,12,70.6,0.25,0.25,0.25,0.6398235294117647,0.558,4.09
+Brewster,PFAS,PFTeA,17,17,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,PFAS,PFTrDA,17,17,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,PFAS,PFUnA,17,17,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,Routine Well Test,Conductance,17,0,0,75.1,88.8,140,183.54117647058823,251,406
+Brewster,Routine Well Test,Copper,17,11,64.7,0.05,0.05,0.05,0.1031764705882353,0.13,0.36
+Brewster,Routine Well Test,Iron,17,7,41.2,0.05,0.05,0.103,0.568529411764706,0.202,4.7
+Brewster,Routine Well Test,Manganese,17,10,58.8,0.0125,0.0125,0.0125,0.02507058823529412,0.038,0.055
+Brewster,Routine Well Test,Nitrate,17,2,11.8,0.05,0.16,0.3,1.26,1.28,7.69
+Brewster,Routine Well Test,Sodium,17,0,0,7.94,12,16,20.602941176470587,26.3,47
+Brewster,Routine Well Test,pH,17,0,0,5.4,5.68,5.82,6.273529411764706,6.05,9.4
+Brewster,VOC,"1,1,1,2-Tetrachloroethane",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"1,1,1-Trichloroethane",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"1,1,2,2-Tetrachloroethane",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"1,1,2-Trichloroethane",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"1,1-Dichloroethane",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"1,1-Dichloroethylene",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"1,1-Dichloropropene",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"1,2,3-Trichlorobenzene",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"1,2,3-Trichloropropane",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"1,2,4-Trichlorobenzene",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"1,2,4-Trimethylbenzene",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"1,2-Dichloroethane",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"1,2-Dichloropropane",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"1,3,5-Trimethylbenzene",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"1,3-Dichloropropane",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"1,3-Dichloropropene",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"2,2-Dichloropropane",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Benzene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Bromobenzene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Bromochloromethane,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Bromodichloromethane,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Bromoform,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Bromomethane,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Carbon Tetrachloride,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Chlorodibromomethane,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Chloroethane,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Chloroform,18,13,72.2,0.25,0.25,0.25,0.8994444444444444,0.46,7.02
+Brewster,VOC,Chloromethane,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"Cis-1,2-Dichloroethylene",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Dibromomethane,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Dichlorodifluoromethane,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Dichloromethane,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Ethylbenzene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Fluorotrichloromethane,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Hexachlorobutadiene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Isopropylbenzene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,M-Dichlorobenzene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Methyl Tertiary Butyl Ether,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Monochlorobenzene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,N-Butylbenzene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,N-Propylbenzene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Naphthalene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,O-Chlorotoluene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,O-Dichlorobenzene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,P-Chlorotoluene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,P-Isopropyltoluene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Para-Dichlorobenzene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Sec-Butylbenzene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Styrene,18,17,94.4,0.25,0.25,0.25,0.3005555555555556,0.25,1.16
+Brewster,VOC,Tert-Butylbenzene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Tetrachloroethylene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Toluene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,"Trans-1,2-Dichloroethylene",18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Trichloroethylene,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Vinyl Chloride,18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Brewster,VOC,Xylenes (Total),18,18,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,PFAS,11Cl-PF3OUDS,12,12,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,PFAS,9Cl-PF3ONS,12,11,91.7,0.25,0.25,0.25,0.5416666666666666,0.25,3.75
+Chatham,PFAS,ADONA,12,12,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,PFAS,HFPO-DA,12,12,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,PFAS,NETFOSAA,12,12,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,PFAS,NMEFOSAA,12,12,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,PFAS,PFAS6 (Sum),12,6,50,0.25,0.25,1.135,2.154166666666667,2.8225,8.58
+Chatham,PFAS,PFBS,12,2,16.7,0.25,0.54775,0.874,1.3075833333333333,1.69,4.52
+Chatham,PFAS,PFDA,12,12,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,PFAS,PFDoA,12,12,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,PFAS,PFHpA,12,4,33.3,0.25,0.25,0.643,0.76375,0.913,2.63
+Chatham,PFAS,PFHxA,12,2,16.7,0.25,0.7599999999999999,0.9590000000000001,2.1699166666666665,3.0275,6.68
+Chatham,PFAS,PFHxS,12,3,25,0.25,0.502,1.115,1.2271666666666667,1.855,2.72
+Chatham,PFAS,PFNA,12,11,91.7,0.25,0.25,0.25,0.27941666666666665,0.25,0.603
+Chatham,PFAS,PFOA,12,2,16.7,0.25,0.65525,1.255,1.6820833333333334,1.9775,6.31
+Chatham,PFAS,PFOS,12,7,58.3,0.25,0.25,0.25,0.77525,0.94525,3.13
+Chatham,PFAS,PFTeA,12,12,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,PFAS,PFTrDA,12,12,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,PFAS,PFUnA,12,12,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,Routine Well Test,Conductance,11,0,0,130,160.5,220,209.1818181818182,255,280
+Chatham,Routine Well Test,Copper,11,7,63.6,0.05,0.05,0.05,0.10036363636363636,0.11499999999999999,0.29
+Chatham,Routine Well Test,Iron,11,7,63.6,0.05,0.05,0.05,0.09190909090909091,0.14,0.221
+Chatham,Routine Well Test,Manganese,11,8,72.7,0.0125,0.0125,0.0125,0.018054545454545455,0.02025,0.0366
+Chatham,Routine Well Test,Nitrate,11,0,0,0.23,0.405,1.6,2.0634545454545457,2.45,8.9
+Chatham,Routine Well Test,Sodium,11,1,9.1,1.25,12.3,17,16.322727272727274,18.5,30
+Chatham,Routine Well Test,pH,11,0,0,5.65,5.75,6.2,6.386363636363637,6.45,9.4
+Chatham,VOC,"1,1,1,2-Tetrachloroethane",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"1,1,1-Trichloroethane",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"1,1,2,2-Tetrachloroethane",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"1,1,2-Trichloroethane",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"1,1-Dichloroethane",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"1,1-Dichloroethylene",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"1,1-Dichloropropene",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"1,2,3-Trichlorobenzene",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"1,2,3-Trichloropropane",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"1,2,4-Trichlorobenzene",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"1,2,4-Trimethylbenzene",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"1,2-Dichloroethane",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"1,2-Dichloropropane",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"1,3,5-Trimethylbenzene",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"1,3-Dichloropropane",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"1,3-Dichloropropene",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"2,2-Dichloropropane",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Benzene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Bromobenzene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Bromochloromethane,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Bromodichloromethane,11,10,90.9,0.25,0.25,0.25,1.3181818181818181,0.25,12
+Chatham,VOC,Bromoform,11,10,90.9,0.25,0.25,0.25,1.2272727272727273,0.25,11
+Chatham,VOC,Bromomethane,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Carbon Tetrachloride,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Chlorodibromomethane,11,10,90.9,0.25,0.25,0.25,1.6818181818181819,0.25,16
+Chatham,VOC,Chloroethane,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Chloroform,11,10,90.9,0.25,0.25,0.25,1,0.25,8.5
+Chatham,VOC,Chloromethane,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"Cis-1,2-Dichloroethylene",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Dibromomethane,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Dichlorodifluoromethane,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Dichloromethane,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Ethylbenzene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Fluorotrichloromethane,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Hexachlorobutadiene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Isopropylbenzene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,M-Dichlorobenzene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Methyl Tertiary Butyl Ether,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Monochlorobenzene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,N-Butylbenzene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,N-Propylbenzene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Naphthalene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,O-Chlorotoluene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,O-Dichlorobenzene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,P-Chlorotoluene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,P-Isopropyltoluene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Para-Dichlorobenzene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Sec-Butylbenzene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Styrene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Tert-Butylbenzene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Tetrachloroethylene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Toluene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,"Trans-1,2-Dichloroethylene",11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Trichloroethylene,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Vinyl Chloride,11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Chatham,VOC,Xylenes (Total),11,11,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,PFAS,11Cl-PF3OUDS,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,PFAS,9Cl-PF3ONS,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,PFAS,ADONA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,PFAS,HFPO-DA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,PFAS,NETFOSAA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,PFAS,NMEFOSAA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,PFAS,PFAS6 (Sum),1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,PFAS,PFBS,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,PFAS,PFDA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,PFAS,PFDoA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,PFAS,PFHpA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,PFAS,PFHxA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,PFAS,PFHxS,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,PFAS,PFNA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,PFAS,PFOA,1,0,0,0.726,0.726,0.726,0.726,0.726,0.726
+Dennis,PFAS,PFOS,1,0,0,1.04,1.04,1.04,1.04,1.04,1.04
+Dennis,PFAS,PFTeA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,PFAS,PFTrDA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,PFAS,PFUnA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,Routine Well Test,Conductance,1,0,0,260,260,260,260,260,260
+Dennis,Routine Well Test,Copper,1,1,100,0.05,0.05,0.05,0.05,0.05,0.05
+Dennis,Routine Well Test,Iron,1,0,0,0.17,0.17,0.17,0.17,0.17,0.17
+Dennis,Routine Well Test,Manganese,1,0,0,0.031,0.031,0.031,0.031,0.031,0.031
+Dennis,Routine Well Test,Nitrate,1,0,0,0.15,0.15,0.15,0.15,0.15,0.15
+Dennis,Routine Well Test,Sodium,1,0,0,30,30,30,30,30,30
+Dennis,Routine Well Test,pH,1,0,0,6,6,6,6,6,6
+Dennis,VOC,"1,1,1,2-Tetrachloroethane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"1,1,1-Trichloroethane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"1,1,2,2-Tetrachloroethane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"1,1,2-Trichloroethane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"1,1-Dichloroethane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"1,1-Dichloroethylene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"1,1-Dichloropropene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"1,2,3-Trichlorobenzene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"1,2,3-Trichloropropane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"1,2,4-Trichlorobenzene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"1,2,4-Trimethylbenzene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"1,2-Dichloroethane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"1,2-Dichloropropane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"1,3,5-Trimethylbenzene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"1,3-Dichloropropane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"1,3-Dichloropropene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"2,2-Dichloropropane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Benzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Bromobenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Bromochloromethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Bromodichloromethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Bromoform,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Bromomethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Carbon Tetrachloride,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Chlorodibromomethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Chloroethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Chloroform,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Chloromethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"Cis-1,2-Dichloroethylene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Dibromomethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Dichlorodifluoromethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Dichloromethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Ethylbenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Fluorotrichloromethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Hexachlorobutadiene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Isopropylbenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,M-Dichlorobenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Methyl Tertiary Butyl Ether,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Monochlorobenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,N-Butylbenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,N-Propylbenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Naphthalene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,O-Chlorotoluene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,O-Dichlorobenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,P-Chlorotoluene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,P-Isopropyltoluene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Para-Dichlorobenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Sec-Butylbenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Styrene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Tert-Butylbenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Tetrachloroethylene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Toluene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,"Trans-1,2-Dichloroethylene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Trichloroethylene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Vinyl Chloride,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Dennis,VOC,Xylenes (Total),1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,PFAS,11Cl-PF3OUDS,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,PFAS,9Cl-PF3ONS,50,49,98,0.25,0.25,0.25,0.269,0.25,1.2
+Eastham,PFAS,ADONA,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,PFAS,HFPO-DA,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,PFAS,NETFOSAA,50,49,98,0.25,0.25,0.25,0.2922,0.25,2.36
+Eastham,PFAS,NMEFOSAA,50,49,98,0.25,0.25,0.25,0.3006,0.25,2.78
+Eastham,PFAS,PFAS6 (Sum),50,30,60,0.25,0.25,0.25,5.4606,3.4675,101
+Eastham,PFAS,PFBS,50,15,30,0.25,0.25,1.15,1.9112,2.0275,14.9
+Eastham,PFAS,PFDA,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,PFAS,PFDoA,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,PFAS,PFHpA,50,25,50,0.25,0.25,0.387,0.8474200000000001,1.066,8.24
+Eastham,PFAS,PFHxA,50,22,44,0.25,0.25,0.7285,2.97508,2.14,49.9
+Eastham,PFAS,PFHxS,50,25,50,0.25,0.25,0.456,2.4662,1.13,42.4
+Eastham,PFAS,PFNA,50,46,92,0.25,0.25,0.25,0.3752,0.25,3.3
+Eastham,PFAS,PFOA,50,16,32,0.25,0.25,1.0750000000000002,1.67396,2.2675,9.03
+Eastham,PFAS,PFOS,50,32,64,0.25,0.25,0.25,2.14814,1.0750000000000002,43.3
+Eastham,PFAS,PFTeA,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,PFAS,PFTrDA,50,50,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,PFAS,PFUnA,50,49,98,0.25,0.25,0.25,0.25744,0.25,0.622
+Eastham,Routine Well Test,Conductance,51,0,0,87,180,220,239.05882352941177,292.5,490
+Eastham,Routine Well Test,Copper,47,21,44.7,0.05,0.05,0.11,0.16670212765957448,0.2,0.78
+Eastham,Routine Well Test,Iron,47,27,57.4,0.05,0.05,0.05,0.26904255319148934,0.17149999999999999,4.35
+Eastham,Routine Well Test,Manganese,47,30,63.8,0.0125,0.0125,0.0125,0.059006382978723404,0.041499999999999995,1
+Eastham,Routine Well Test,Nitrate,49,0,0,0.11,0.38,0.852,1.9922244897959185,1.68,18.8
+Eastham,Routine Well Test,Sodium,47,0,0,11,18.9,27,30.410638297872342,36.55,88
+Eastham,Routine Well Test,pH,51,0,0,5.4,5.779999999999999,6,6.052352941176471,6.21,7.56
+Eastham,VOC,"1,1,1,2-Tetrachloroethane",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"1,1,1-Trichloroethane",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"1,1,2,2-Tetrachloroethane",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"1,1,2-Trichloroethane",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"1,1-Dichloroethane",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"1,1-Dichloroethylene",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"1,1-Dichloropropene",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"1,2,3-Trichlorobenzene",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"1,2,3-Trichloropropane",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"1,2,4-Trichlorobenzene",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"1,2,4-Trimethylbenzene",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"1,2-Dichloroethane",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"1,2-Dichloropropane",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"1,3,5-Trimethylbenzene",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"1,3-Dichloropropane",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"1,3-Dichloropropene",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"2,2-Dichloropropane",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Benzene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Bromobenzene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Bromochloromethane,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Bromodichloromethane,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Bromoform,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Bromomethane,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Carbon Tetrachloride,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Chlorodibromomethane,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Chloroethane,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Chloroform,44,35,79.5,0.25,0.25,0.25,0.4143181818181818,0.25,2.1
+Eastham,VOC,Chloromethane,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"Cis-1,2-Dichloroethylene",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Dibromomethane,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Dichlorodifluoromethane,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Dichloromethane,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Ethylbenzene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Fluorotrichloromethane,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Hexachlorobutadiene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Isopropylbenzene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,M-Dichlorobenzene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Methyl Tertiary Butyl Ether,44,43,97.7,0.25,0.25,0.25,0.265,0.25,0.91
+Eastham,VOC,Monochlorobenzene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,N-Butylbenzene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,N-Propylbenzene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Naphthalene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,O-Chlorotoluene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,O-Dichlorobenzene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,P-Chlorotoluene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,P-Isopropyltoluene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Para-Dichlorobenzene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Sec-Butylbenzene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Styrene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Tert-Butylbenzene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Tetrachloroethylene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Toluene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,"Trans-1,2-Dichloroethylene",44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Trichloroethylene,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Vinyl Chloride,44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Eastham,VOC,Xylenes (Total),44,44,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,PFAS,11Cl-PF3OUDS,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,PFAS,9Cl-PF3ONS,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,PFAS,ADONA,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,PFAS,HFPO-DA,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,PFAS,NETFOSAA,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,PFAS,NMEFOSAA,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,PFAS,PFAS6 (Sum),10,7,70,0.25,0.25,0.25,1.556,1.9975,7.76
+Falmouth,PFAS,PFBS,10,6,60,0.25,0.25,0.25,0.992,1.4975,4.05
+Falmouth,PFAS,PFDA,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,PFAS,PFDoA,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,PFAS,PFHpA,10,7,70,0.25,0.25,0.25,0.472,0.5874999999999999,1.46
+Falmouth,PFAS,PFHxA,10,4,40,0.25,0.25,0.7745,1.2449,1.665,4.02
+Falmouth,PFAS,PFHxS,10,6,60,0.25,0.25,0.25,0.5339,0.6952499999999999,1.43
+Falmouth,PFAS,PFNA,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,PFAS,PFOA,10,4,40,0.25,0.25,0.9635,1.3997000000000002,2.2075,3.93
+Falmouth,PFAS,PFOS,10,5,50,0.25,0.25,0.392,0.9897,1.36825,3.83
+Falmouth,PFAS,PFTeA,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,PFAS,PFTrDA,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,PFAS,PFUnA,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,Routine Well Test,Conductance,10,0,0,90,135,150,245,265,840
+Falmouth,Routine Well Test,Copper,10,8,80,0.05,0.05,0.05,0.1,0.05,0.43
+Falmouth,Routine Well Test,Iron,10,3,30,0.05,0.0625,0.11499999999999999,0.9909999999999999,0.2375,8.7
+Falmouth,Routine Well Test,Manganese,10,6,60,0.0125,0.0125,0.0125,0.0551,0.04,0.32
+Falmouth,Routine Well Test,Nitrate,10,1,10,0.05,0.2525,0.855,1.371,2.1750000000000003,3.7
+Falmouth,Routine Well Test,Sodium,10,0,0,6.8,20,24.5,34.48,32.25,130
+Falmouth,Routine Well Test,pH,10,0,0,5.7,5.7,5.95,6.25,6.375000000000001,7.7
+Falmouth,VOC,"1,1,1,2-Tetrachloroethane",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"1,1,1-Trichloroethane",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"1,1,2,2-Tetrachloroethane",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"1,1,2-Trichloroethane",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"1,1-Dichloroethane",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"1,1-Dichloroethylene",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"1,1-Dichloropropene",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"1,2,3-Trichlorobenzene",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"1,2,3-Trichloropropane",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"1,2,4-Trichlorobenzene",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"1,2,4-Trimethylbenzene",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"1,2-Dichloroethane",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"1,2-Dichloropropane",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"1,3,5-Trimethylbenzene",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"1,3-Dichloropropane",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"1,3-Dichloropropene",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"2,2-Dichloropropane",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Benzene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Bromobenzene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Bromochloromethane,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Bromodichloromethane,10,9,90,0.25,0.25,0.25,1.005,0.25,7.8
+Falmouth,VOC,Bromoform,10,9,90,0.25,0.25,0.25,0.335,0.25,1.1
+Falmouth,VOC,Bromomethane,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Carbon Tetrachloride,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Chlorodibromomethane,10,9,90,0.25,0.25,0.25,0.775,0.25,5.5
+Falmouth,VOC,Chloroethane,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Chloroform,10,6,60,0.25,0.25,0.25,1.706,1.565,10
+Falmouth,VOC,Chloromethane,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"Cis-1,2-Dichloroethylene",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Dibromomethane,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Dichlorodifluoromethane,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Dichloromethane,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Ethylbenzene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Fluorotrichloromethane,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Hexachlorobutadiene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Isopropylbenzene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,M-Dichlorobenzene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Methyl Tertiary Butyl Ether,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Monochlorobenzene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,N-Butylbenzene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,N-Propylbenzene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Naphthalene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,O-Chlorotoluene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,O-Dichlorobenzene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,P-Chlorotoluene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,P-Isopropyltoluene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Para-Dichlorobenzene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Sec-Butylbenzene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Styrene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Tert-Butylbenzene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Tetrachloroethylene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Toluene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,"Trans-1,2-Dichloroethylene",10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Trichloroethylene,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Vinyl Chloride,10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Falmouth,VOC,Xylenes (Total),10,10,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,PFAS,11Cl-PF3OUDS,9,9,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,PFAS,9Cl-PF3ONS,9,9,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,PFAS,ADONA,9,9,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,PFAS,HFPO-DA,9,9,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,PFAS,NETFOSAA,9,9,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,PFAS,NMEFOSAA,9,9,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,PFAS,PFAS6 (Sum),9,6,66.7,0.25,0.25,0.25,4.647777777777778,2.83,20.5
+Harwich,PFAS,PFBS,9,3,33.3,0.25,0.25,1.05,1.421111111111111,2.38,3.04
+Harwich,PFAS,PFDA,9,9,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,PFAS,PFDoA,9,9,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,PFAS,PFHpA,9,3,33.3,0.25,0.25,0.686,1.0695555555555556,1.25,2.92
+Harwich,PFAS,PFHxA,9,3,33.3,0.25,0.25,0.669,2.384888888888889,5.18,7.17
+Harwich,PFAS,PFHxS,9,7,77.8,0.25,0.25,0.25,0.45122222222222225,0.25,1.57
+Harwich,PFAS,PFNA,9,5,55.6,0.25,0.25,0.25,0.44033333333333335,0.66,0.782
+Harwich,PFAS,PFOA,9,2,22.2,0.25,0.633,1,1.935,1.68,5.91
+Harwich,PFAS,PFOS,9,4,44.4,0.25,0.25,0.554,2.927111111111111,2.83,12.4
+Harwich,PFAS,PFTeA,9,9,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,PFAS,PFTrDA,9,9,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,PFAS,PFUnA,9,9,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,Routine Well Test,Conductance,8,0,0,85,94.275,115,146.1375,162.5,340
+Harwich,Routine Well Test,Copper,8,5,62.5,0.05,0.05,0.05,0.10500000000000001,0.13,0.27
+Harwich,Routine Well Test,Iron,8,6,75,0.05,0.05,0.05,0.09625,0.095,0.24
+Harwich,Routine Well Test,Manganese,8,4,50,0.0125,0.0125,0.02075,0.027662500000000003,0.035075,0.07
+Harwich,Routine Well Test,Nitrate,8,1,12.5,0.05,0.256,0.7855,1.935625,2.5999999999999996,7.8
+Harwich,Routine Well Test,Sodium,8,0,0,10,12.599999999999998,18,17.75,19.25,33
+Harwich,Routine Well Test,pH,8,0,0,5.5,5.5075,5.574999999999999,5.8325,6.2250000000000005,6.5
+Harwich,VOC,"1,1,1,2-Tetrachloroethane",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"1,1,1-Trichloroethane",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"1,1,2,2-Tetrachloroethane",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"1,1,2-Trichloroethane",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"1,1-Dichloroethane",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"1,1-Dichloroethylene",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"1,1-Dichloropropene",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"1,2,3-Trichlorobenzene",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"1,2,3-Trichloropropane",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"1,2,4-Trichlorobenzene",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"1,2,4-Trimethylbenzene",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"1,2-Dichloroethane",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"1,2-Dichloropropane",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"1,3,5-Trimethylbenzene",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"1,3-Dichloropropane",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"1,3-Dichloropropene",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"2,2-Dichloropropane",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Benzene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Bromobenzene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Bromochloromethane,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Bromodichloromethane,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Bromoform,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Bromomethane,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Carbon Tetrachloride,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Chlorodibromomethane,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Chloroethane,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Chloroform,8,6,75,0.25,0.25,0.25,1.62375,1.5725,5.95
+Harwich,VOC,Chloromethane,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"Cis-1,2-Dichloroethylene",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Dibromomethane,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Dichlorodifluoromethane,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Dichloromethane,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Ethylbenzene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Fluorotrichloromethane,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Hexachlorobutadiene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Isopropylbenzene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,M-Dichlorobenzene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Methyl Tertiary Butyl Ether,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Monochlorobenzene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,N-Butylbenzene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,N-Propylbenzene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Naphthalene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,O-Chlorotoluene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,O-Dichlorobenzene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,P-Chlorotoluene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,P-Isopropyltoluene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Para-Dichlorobenzene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Sec-Butylbenzene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Styrene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Tert-Butylbenzene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Tetrachloroethylene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Toluene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,"Trans-1,2-Dichloroethylene",8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Trichloroethylene,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Vinyl Chloride,8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Harwich,VOC,Xylenes (Total),8,8,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,PFAS,11Cl-PF3OUDS,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,PFAS,9Cl-PF3ONS,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,PFAS,ADONA,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,PFAS,HFPO-DA,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,PFAS,NETFOSAA,28,27,96.4,0.25,0.25,0.25,0.2627857142857143,0.25,0.608
+Mashpee,PFAS,NMEFOSAA,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,PFAS,PFAS6 (Sum),28,20,71.4,0.25,0.25,0.25,3.6367857142857143,3.0325,21.5
+Mashpee,PFAS,PFBS,28,9,32.1,0.25,0.25,0.9864999999999999,1.8163928571428571,1.5150000000000001,19.1
+Mashpee,PFAS,PFDA,28,27,96.4,0.25,0.25,0.25,0.3007142857142857,0.25,1.67
+Mashpee,PFAS,PFDoA,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,PFAS,PFHpA,28,19,67.9,0.25,0.25,0.25,0.8035714285714286,1.075,4.75
+Mashpee,PFAS,PFHxA,28,13,46.4,0.25,0.25,0.6225,1.5805714285714285,1.8225,8.62
+Mashpee,PFAS,PFHxS,28,14,50,0.25,0.25,0.54,1.2177499999999999,1.1275000000000002,8.62
+Mashpee,PFAS,PFNA,28,24,85.7,0.25,0.25,0.25,0.34417857142857144,0.25,1.45
+Mashpee,PFAS,PFOA,28,10,35.7,0.25,0.25,0.944,2.037642857142857,2.9575000000000005,8.4
+Mashpee,PFAS,PFOS,28,14,50,0.25,0.25,0.378,1.353392857142857,1.1775000000000002,9.52
+Mashpee,PFAS,PFTeA,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,PFAS,PFTrDA,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,PFAS,PFUnA,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,Routine Well Test,Conductance,28,0,0,55,105.55,155,158.93571428571428,192.5,350
+Mashpee,Routine Well Test,Copper,28,18,64.3,0.05,0.05,0.05,0.13764285714285715,0.14350000000000002,0.88
+Mashpee,Routine Well Test,Iron,28,20,71.4,0.05,0.05,0.05,0.08707142857142858,0.12,0.28
+Mashpee,Routine Well Test,Manganese,28,15,53.6,0.0125,0.0125,0.0125,0.06288214285714286,0.056900000000000006,0.373
+Mashpee,Routine Well Test,Nitrate,28,2,7.1,0.05,0.29625,0.8525,1.2738571428571428,1.775,6.29
+Mashpee,Routine Well Test,Sodium,28,0,0,8.3,12.45,15,18.5375,18.549999999999997,65.7
+Mashpee,Routine Well Test,pH,28,0,0,4.8,5.5975,5.8,6.167142857142857,6.575,9.2
+Mashpee,VOC,"1,1,1,2-Tetrachloroethane",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"1,1,1-Trichloroethane",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"1,1,2,2-Tetrachloroethane",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"1,1,2-Trichloroethane",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"1,1-Dichloroethane",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"1,1-Dichloroethylene",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"1,1-Dichloropropene",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"1,2,3-Trichlorobenzene",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"1,2,3-Trichloropropane",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"1,2,4-Trichlorobenzene",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"1,2,4-Trimethylbenzene",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"1,2-Dichloroethane",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"1,2-Dichloropropane",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"1,3,5-Trimethylbenzene",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"1,3-Dichloropropane",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"1,3-Dichloropropene",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"2,2-Dichloropropane",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Benzene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Bromobenzene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Bromochloromethane,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Bromodichloromethane,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Bromoform,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Bromomethane,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Carbon Tetrachloride,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Chlorodibromomethane,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Chloroethane,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Chloroform,28,19,67.9,0.25,0.25,0.25,0.44107142857142856,0.56,1.23
+Mashpee,VOC,Chloromethane,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"Cis-1,2-Dichloroethylene",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Dibromomethane,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Dichlorodifluoromethane,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Dichloromethane,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Ethylbenzene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Fluorotrichloromethane,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Hexachlorobutadiene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Isopropylbenzene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,M-Dichlorobenzene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Methyl Tertiary Butyl Ether,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Monochlorobenzene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,N-Butylbenzene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,N-Propylbenzene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Naphthalene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,O-Chlorotoluene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,O-Dichlorobenzene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,P-Chlorotoluene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,P-Isopropyltoluene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Para-Dichlorobenzene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Sec-Butylbenzene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Styrene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Tert-Butylbenzene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Tetrachloroethylene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Toluene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,"Trans-1,2-Dichloroethylene",28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Trichloroethylene,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Vinyl Chloride,28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Mashpee,VOC,Xylenes (Total),28,28,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,PFAS,11Cl-PF3OUDS,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,PFAS,9Cl-PF3ONS,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,PFAS,ADONA,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,PFAS,HFPO-DA,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,PFAS,NETFOSAA,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,PFAS,NMEFOSAA,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,PFAS,PFAS6 (Sum),5,3,60,0.25,0.25,0.25,2.408,4.94,6.35
+Orleans,PFAS,PFBS,5,1,20,0.25,0.67,0.73,8.356,2.83,37.3
+Orleans,PFAS,PFDA,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,PFAS,PFDoA,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,PFAS,PFHpA,5,2,40,0.25,0.25,0.731,0.9992,0.735,3.03
+Orleans,PFAS,PFHxA,5,1,20,0.25,1.93,2.07,1.974,2.35,3.27
+Orleans,PFAS,PFHxS,5,1,20,0.25,0.545,0.625,1.01,1.39,2.24
+Orleans,PFAS,PFNA,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,PFAS,PFOA,5,0,0,0.914,1.38,1.89,2.0408,2.7,3.32
+Orleans,PFAS,PFOS,5,2,40,0.25,0.25,0.772,0.6824,1.06,1.08
+Orleans,PFAS,PFTeA,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,PFAS,PFTrDA,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,PFAS,PFUnA,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,Routine Well Test,Conductance,5,0,0,130,140,200,200,250,280
+Orleans,Routine Well Test,Copper,5,3,60,0.05,0.05,0.05,0.116,0.15,0.28
+Orleans,Routine Well Test,Iron,5,4,80,0.05,0.05,0.05,0.3,0.05,1.3
+Orleans,Routine Well Test,Manganese,5,3,60,0.0125,0.0125,0.0125,0.0401,0.043,0.12
+Orleans,Routine Well Test,Nitrate,5,1,20,0.05,0.46,1.5,1.682,2.1,4.3
+Orleans,Routine Well Test,Sodium,5,0,0,14,16,23,22.4,26,33
+Orleans,Routine Well Test,pH,5,0,0,5.6,5.7,6.1,5.9799999999999995,6.2,6.3
+Orleans,VOC,"1,1,1,2-Tetrachloroethane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"1,1,1-Trichloroethane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"1,1,2,2-Tetrachloroethane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"1,1,2-Trichloroethane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"1,1-Dichloroethane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"1,1-Dichloroethylene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"1,1-Dichloropropene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"1,2,3-Trichlorobenzene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"1,2,3-Trichloropropane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"1,2,4-Trichlorobenzene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"1,2,4-Trimethylbenzene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"1,2-Dichloroethane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"1,2-Dichloropropane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"1,3,5-Trimethylbenzene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"1,3-Dichloropropane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"1,3-Dichloropropene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"2,2-Dichloropropane",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Benzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Bromobenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Bromochloromethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Bromodichloromethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Bromoform,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Bromomethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Carbon Tetrachloride,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Chlorodibromomethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Chloroethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Chloroform,5,4,80,0.25,0.25,0.25,0.312,0.25,0.56
+Orleans,VOC,Chloromethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"Cis-1,2-Dichloroethylene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Dibromomethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Dichlorodifluoromethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Dichloromethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Ethylbenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Fluorotrichloromethane,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Hexachlorobutadiene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Isopropylbenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,M-Dichlorobenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Methyl Tertiary Butyl Ether,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Monochlorobenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,N-Butylbenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,N-Propylbenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Naphthalene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,O-Chlorotoluene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,O-Dichlorobenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,P-Chlorotoluene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,P-Isopropyltoluene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Para-Dichlorobenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Sec-Butylbenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Styrene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Tert-Butylbenzene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Tetrachloroethylene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Toluene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,"Trans-1,2-Dichloroethylene",5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Trichloroethylene,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Vinyl Chloride,5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Orleans,VOC,Xylenes (Total),5,5,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,PFAS,11Cl-PF3OUDS,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,PFAS,9Cl-PF3ONS,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,PFAS,ADONA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,PFAS,HFPO-DA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,PFAS,NETFOSAA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,PFAS,NMEFOSAA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,PFAS,PFAS6 (Sum),1,0,0,36.6,36.6,36.6,36.6,36.6,36.6
+Provincetown,PFAS,PFBS,1,0,0,2.37,2.37,2.37,2.37,2.37,2.37
+Provincetown,PFAS,PFDA,1,0,0,0.78,0.78,0.78,0.78,0.78,0.78
+Provincetown,PFAS,PFDoA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,PFAS,PFHpA,1,0,0,7.93,7.93,7.93,7.93,7.93,7.93
+Provincetown,PFAS,PFHxA,1,0,0,10.3,10.3,10.3,10.3,10.3,10.3
+Provincetown,PFAS,PFHxS,1,0,0,2.03,2.03,2.03,2.03,2.03,2.03
+Provincetown,PFAS,PFNA,1,0,0,4,4,4,4,4,4
+Provincetown,PFAS,PFOA,1,0,0,16.4,16.4,16.4,16.4,16.4,16.4
+Provincetown,PFAS,PFOS,1,0,0,6.21,6.21,6.21,6.21,6.21,6.21
+Provincetown,PFAS,PFTeA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,PFAS,PFTrDA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,PFAS,PFUnA,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,Routine Well Test,Conductance,1,0,0,290,290,290,290,290,290
+Provincetown,Routine Well Test,Copper,1,1,100,0.05,0.05,0.05,0.05,0.05,0.05
+Provincetown,Routine Well Test,Iron,1,0,0,1.6,1.6,1.6,1.6,1.6,1.6
+Provincetown,Routine Well Test,Manganese,1,0,0,0.048,0.048,0.048,0.048,0.048,0.048
+Provincetown,Routine Well Test,Nitrate,1,0,0,0.22,0.22,0.22,0.22,0.22,0.22
+Provincetown,Routine Well Test,Sodium,1,0,0,34,34,34,34,34,34
+Provincetown,Routine Well Test,pH,1,0,0,6.3,6.3,6.3,6.3,6.3,6.3
+Provincetown,VOC,"1,1,1,2-Tetrachloroethane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"1,1,1-Trichloroethane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"1,1,2,2-Tetrachloroethane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"1,1,2-Trichloroethane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"1,1-Dichloroethane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"1,1-Dichloroethylene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"1,1-Dichloropropene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"1,2,3-Trichlorobenzene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"1,2,3-Trichloropropane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"1,2,4-Trichlorobenzene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"1,2,4-Trimethylbenzene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"1,2-Dichloroethane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"1,2-Dichloropropane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"1,3,5-Trimethylbenzene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"1,3-Dichloropropane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"1,3-Dichloropropene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"2,2-Dichloropropane",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Benzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Bromobenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Bromochloromethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Bromodichloromethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Bromoform,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Bromomethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Carbon Tetrachloride,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Chlorodibromomethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Chloroethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Chloroform,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Chloromethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"Cis-1,2-Dichloroethylene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Dibromomethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Dichlorodifluoromethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Dichloromethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Ethylbenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Fluorotrichloromethane,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Hexachlorobutadiene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Isopropylbenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,M-Dichlorobenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Methyl Tertiary Butyl Ether,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Monochlorobenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,N-Butylbenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,N-Propylbenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Naphthalene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,O-Chlorotoluene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,O-Dichlorobenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,P-Chlorotoluene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,P-Isopropyltoluene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Para-Dichlorobenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Sec-Butylbenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Styrene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Tert-Butylbenzene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Tetrachloroethylene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Toluene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,"Trans-1,2-Dichloroethylene",1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Trichloroethylene,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Vinyl Chloride,1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Provincetown,VOC,Xylenes (Total),1,1,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,PFAS,11Cl-PF3OUDS,48,48,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,PFAS,9Cl-PF3ONS,48,46,95.8,0.25,0.25,0.25,0.36020833333333335,0.25,4.32
+Sandwich,PFAS,ADONA,48,48,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,PFAS,HFPO-DA,48,48,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,PFAS,NETFOSAA,48,48,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,PFAS,NMEFOSAA,48,48,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,PFAS,PFAS6 (Sum),48,36,75,0.25,0.25,0.25,1.52125,0.6925,19
+Sandwich,PFAS,PFBS,48,23,47.9,0.25,0.25,0.5425,1.2985625,1.0550000000000002,13.4
+Sandwich,PFAS,PFDA,48,48,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,PFAS,PFDoA,48,48,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,PFAS,PFHpA,48,32,66.7,0.25,0.25,0.25,0.6094583333333333,0.626,3.82
+Sandwich,PFAS,PFHxA,48,25,52.1,0.25,0.25,0.25,1.2263958333333334,1.1,12.6
+Sandwich,PFAS,PFHxS,48,35,72.9,0.25,0.25,0.25,0.6625208333333333,0.52125,7.04
+Sandwich,PFAS,PFNA,48,46,95.8,0.25,0.25,0.25,0.27025,0.25,0.841
+Sandwich,PFAS,PFOA,48,20,41.7,0.25,0.25,0.594,1.2687291666666667,1.585,11.3
+Sandwich,PFAS,PFOS,48,37,77.1,0.25,0.25,0.25,0.49666666666666665,0.25,2.57
+Sandwich,PFAS,PFTeA,48,48,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,PFAS,PFTrDA,48,48,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,PFAS,PFUnA,48,48,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,Routine Well Test,Conductance,49,0,0,59.2,119,170,184.14489795918368,230,421
+Sandwich,Routine Well Test,Copper,49,29,59.2,0.05,0.05,0.05,0.1463469387755102,0.2,0.62
+Sandwich,Routine Well Test,Iron,49,37,75.5,0.05,0.05,0.05,0.16024489795918367,0.05,2.1
+Sandwich,Routine Well Test,Manganese,49,37,75.5,0.0125,0.0125,0.0125,0.04479591836734694,0.0125,0.325
+Sandwich,Routine Well Test,Nitrate,49,2,4.1,0.05,0.25,0.69,1.4381224489795918,1.69,7.24
+Sandwich,Routine Well Test,Sodium,49,0,0,5.9,12.4,19,22.618367346938776,26,80.6
+Sandwich,Routine Well Test,pH,49,0,0,5.6,5.9,6.1,6.177755102040816,6.3,8.1
+Sandwich,VOC,"1,1,1,2-Tetrachloroethane",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"1,1,1-Trichloroethane",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"1,1,2,2-Tetrachloroethane",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"1,1,2-Trichloroethane",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"1,1-Dichloroethane",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"1,1-Dichloroethylene",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"1,1-Dichloropropene",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"1,2,3-Trichlorobenzene",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"1,2,3-Trichloropropane",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"1,2,4-Trichlorobenzene",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"1,2,4-Trimethylbenzene",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"1,2-Dichloroethane",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"1,2-Dichloropropane",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"1,3,5-Trimethylbenzene",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"1,3-Dichloropropane",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"1,3-Dichloropropene",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"2,2-Dichloropropane",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Benzene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Bromobenzene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Bromochloromethane,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Bromodichloromethane,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Bromoform,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Bromomethane,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Carbon Tetrachloride,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Chlorodibromomethane,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Chloroethane,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Chloroform,45,34,75.6,0.25,0.25,0.25,0.4151111111111111,0.25,1.6
+Sandwich,VOC,Chloromethane,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"Cis-1,2-Dichloroethylene",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Dibromomethane,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Dichlorodifluoromethane,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Dichloromethane,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Ethylbenzene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Fluorotrichloromethane,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Hexachlorobutadiene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Isopropylbenzene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,M-Dichlorobenzene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Methyl Tertiary Butyl Ether,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Monochlorobenzene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,N-Butylbenzene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,N-Propylbenzene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Naphthalene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,O-Chlorotoluene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,O-Dichlorobenzene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,P-Chlorotoluene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,P-Isopropyltoluene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Para-Dichlorobenzene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Sec-Butylbenzene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Styrene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Tert-Butylbenzene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Tetrachloroethylene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Toluene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,"Trans-1,2-Dichloroethylene",45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Trichloroethylene,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Vinyl Chloride,45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Sandwich,VOC,Xylenes (Total),45,45,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,PFAS,11Cl-PF3OUDS,23,23,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,PFAS,9Cl-PF3ONS,23,23,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,PFAS,ADONA,23,23,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,PFAS,HFPO-DA,23,23,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,PFAS,NETFOSAA,23,23,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,PFAS,NMEFOSAA,23,23,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,PFAS,PFAS6 (Sum),23,22,95.7,0.25,0.25,0.25,0.37478260869565216,0.25,3.12
+Truro,PFAS,PFBS,23,17,73.9,0.25,0.25,0.25,1.383391304347826,0.5640000000000001,15.5
+Truro,PFAS,PFDA,23,23,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,PFAS,PFDoA,23,23,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,PFAS,PFHpA,23,19,82.6,0.25,0.25,0.25,0.35695652173913045,0.25,1.36
+Truro,PFAS,PFHxA,23,17,73.9,0.25,0.25,0.25,0.40456521739130435,0.404,1.49
+Truro,PFAS,PFHxS,23,19,82.6,0.25,0.25,0.25,0.35930434782608694,0.25,1.64
+Truro,PFAS,PFNA,23,23,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,PFAS,PFOA,23,16,69.6,0.25,0.25,0.25,0.625,0.7685,3.12
+Truro,PFAS,PFOS,23,19,82.6,0.25,0.25,0.25,0.4033913043478261,0.25,1.57
+Truro,PFAS,PFTeA,23,23,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,PFAS,PFTrDA,23,23,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,PFAS,PFUnA,23,23,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,Routine Well Test,Conductance,24,0,0,121,154.5,189.5,186.04166666666666,202.5,270
+Truro,Routine Well Test,Copper,22,10,45.5,0.05,0.05,0.12000000000000001,0.28045454545454546,0.27,2.06
+Truro,Routine Well Test,Iron,22,18,81.8,0.05,0.05,0.05,0.10268181818181818,0.05,0.83
+Truro,Routine Well Test,Manganese,22,19,86.4,0.0125,0.0125,0.0125,0.030022727272727274,0.0125,0.32
+Truro,Routine Well Test,Nitrate,23,1,4.3,0.05,0.28300000000000003,0.73,1.1322173913043478,1.52,6.6
+Truro,Routine Well Test,Sodium,22,0,0,12.8,19.2,22.35,24.168181818181818,27.174999999999997,52
+Truro,Routine Well Test,pH,24,0,0,5.78,6,6.085,6.165,6.3,7.24
+Truro,VOC,"1,1,1,2-Tetrachloroethane",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"1,1,1-Trichloroethane",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"1,1,2,2-Tetrachloroethane",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"1,1,2-Trichloroethane",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"1,1-Dichloroethane",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"1,1-Dichloroethylene",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"1,1-Dichloropropene",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"1,2,3-Trichlorobenzene",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"1,2,3-Trichloropropane",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"1,2,4-Trichlorobenzene",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"1,2,4-Trimethylbenzene",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"1,2-Dichloroethane",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"1,2-Dichloropropane",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"1,3,5-Trimethylbenzene",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"1,3-Dichloropropane",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"1,3-Dichloropropene",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"2,2-Dichloropropane",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Benzene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Bromobenzene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Bromochloromethane,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Bromodichloromethane,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Bromoform,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Bromomethane,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Carbon Tetrachloride,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Chlorodibromomethane,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Chloroethane,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Chloroform,21,10,47.6,0.25,0.25,0.59,1.0961904761904762,1.8,3.9
+Truro,VOC,Chloromethane,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"Cis-1,2-Dichloroethylene",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Dibromomethane,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Dichlorodifluoromethane,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Dichloromethane,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Ethylbenzene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Fluorotrichloromethane,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Hexachlorobutadiene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Isopropylbenzene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,M-Dichlorobenzene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Methyl Tertiary Butyl Ether,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Monochlorobenzene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,N-Butylbenzene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,N-Propylbenzene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Naphthalene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,O-Chlorotoluene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,O-Dichlorobenzene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,P-Chlorotoluene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,P-Isopropyltoluene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Para-Dichlorobenzene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Sec-Butylbenzene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Styrene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Tert-Butylbenzene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Tetrachloroethylene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Toluene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,"Trans-1,2-Dichloroethylene",21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Trichloroethylene,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Vinyl Chloride,21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Truro,VOC,Xylenes (Total),21,21,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,PFAS,11Cl-PF3OUDS,42,42,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,PFAS,9Cl-PF3ONS,42,42,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,PFAS,ADONA,42,42,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,PFAS,HFPO-DA,42,42,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,PFAS,NETFOSAA,42,42,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,PFAS,NMEFOSAA,42,42,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,PFAS,PFAS6 (Sum),42,32,76.2,0.25,0.25,0.25,1.8392857142857142,0.25,15.1
+Wellfleet,PFAS,PFBS,42,22,52.4,0.25,0.25,0.25,1.5153809523809523,1.3499999999999999,19.5
+Wellfleet,PFAS,PFDA,42,41,97.6,0.25,0.25,0.25,0.2563809523809524,0.25,0.518
+Wellfleet,PFAS,PFDoA,42,42,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,PFAS,PFHpA,42,30,71.4,0.25,0.25,0.25,0.6233333333333333,0.6872499999999999,3.77
+Wellfleet,PFAS,PFHxA,42,26,61.9,0.25,0.25,0.25,0.7443095238095238,1.0075,3.6
+Wellfleet,PFAS,PFHxS,42,28,66.7,0.25,0.25,0.25,0.529,0.8220000000000001,1.74
+Wellfleet,PFAS,PFNA,42,37,88.1,0.25,0.25,0.25,0.3155476190476191,0.25,1.04
+Wellfleet,PFAS,PFOA,42,20,47.6,0.25,0.25,0.531,1.4456666666666667,1.8249999999999997,8.33
+Wellfleet,PFAS,PFOS,42,32,76.2,0.25,0.25,0.25,0.7523809523809524,0.25,7.52
+Wellfleet,PFAS,PFTeA,42,42,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,PFAS,PFTrDA,42,42,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,PFAS,PFUnA,42,42,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,Routine Well Test,Conductance,45,0,0,110,190,258,430.35555555555555,363,2500
+Wellfleet,Routine Well Test,Copper,42,21,50,0.05,0.05,0.08,0.1394047619047619,0.17,0.58
+Wellfleet,Routine Well Test,Iron,42,21,50,0.05,0.05,0.07500000000000001,0.353,0.1795,5.54
+Wellfleet,Routine Well Test,Manganese,42,27,64.3,0.0125,0.0125,0.0125,0.10681904761904762,0.0472,0.94
+Wellfleet,Routine Well Test,Nitrate,42,3,7.1,0.05,0.37275,0.573,1.206,1.8474999999999997,4.94
+Wellfleet,Routine Well Test,Sodium,42,0,0,6.8,22,31.25,66.98095238095237,49.95,420
+Wellfleet,Routine Well Test,pH,45,0,0,5.09,5.8,6.1,6.226444444444445,6.41,8.7
+Wellfleet,VOC,"1,1,1,2-Tetrachloroethane",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"1,1,1-Trichloroethane",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"1,1,2,2-Tetrachloroethane",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"1,1,2-Trichloroethane",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"1,1-Dichloroethane",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"1,1-Dichloroethylene",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"1,1-Dichloropropene",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"1,2,3-Trichlorobenzene",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"1,2,3-Trichloropropane",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"1,2,4-Trichlorobenzene",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"1,2,4-Trimethylbenzene",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"1,2-Dichloroethane",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"1,2-Dichloropropane",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"1,3,5-Trimethylbenzene",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"1,3-Dichloropropane",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"1,3-Dichloropropene",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"2,2-Dichloropropane",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Benzene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Bromobenzene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Bromochloromethane,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Bromodichloromethane,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Bromoform,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Bromomethane,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Carbon Tetrachloride,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Chlorodibromomethane,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Chloroethane,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Chloroform,38,19,50,0.25,0.25,0.375,1.1605263157894736,1.13,6.4
+Wellfleet,VOC,Chloromethane,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"Cis-1,2-Dichloroethylene",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Dibromomethane,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Dichlorodifluoromethane,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Dichloromethane,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Ethylbenzene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Fluorotrichloromethane,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Hexachlorobutadiene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Isopropylbenzene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,M-Dichlorobenzene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Methyl Tertiary Butyl Ether,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Monochlorobenzene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,N-Butylbenzene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,N-Propylbenzene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Naphthalene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,O-Chlorotoluene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,O-Dichlorobenzene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,P-Chlorotoluene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,P-Isopropyltoluene,38,37,97.4,0.25,0.25,0.25,0.2802631578947368,0.25,1.4
+Wellfleet,VOC,Para-Dichlorobenzene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Sec-Butylbenzene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Styrene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Tert-Butylbenzene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Tetrachloroethylene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Toluene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,"Trans-1,2-Dichloroethylene",38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Trichloroethylene,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Vinyl Chloride,38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Wellfleet,VOC,Xylenes (Total),38,38,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,PFAS,11Cl-PF3OUDS,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,PFAS,9Cl-PF3ONS,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,PFAS,ADONA,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,PFAS,HFPO-DA,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,PFAS,NETFOSAA,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,PFAS,NMEFOSAA,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,PFAS,PFAS6 (Sum),3,1,33.3,0.25,2.62,4.99,4.496666666666667,6.62,8.25
+Yarmouth,PFAS,PFBS,3,0,0,0.534,0.765,0.996,1.4066666666666667,1.843,2.69
+Yarmouth,PFAS,PFDA,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,PFAS,PFDoA,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,PFAS,PFHpA,3,1,33.3,0.25,0.785,1.32,1.0666666666666667,1.475,1.63
+Yarmouth,PFAS,PFHxA,3,1,33.3,0.25,0.725,1.2,0.9433333333333332,1.29,1.38
+Yarmouth,PFAS,PFHxS,3,2,66.7,0.25,0.25,0.25,0.73,0.97,1.69
+Yarmouth,PFAS,PFNA,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,PFAS,PFOA,3,1,33.3,0.25,2.235,4.22,3.1533333333333333,4.605,4.99
+Yarmouth,PFAS,PFOS,3,0,0,0.723,0.9364999999999999,1.15,1.9676666666666667,2.59,4.03
+Yarmouth,PFAS,PFTeA,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,PFAS,PFTrDA,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,PFAS,PFUnA,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,Routine Well Test,Conductance,3,0,0,180,185,190,203.33333333333334,215,240
+Yarmouth,Routine Well Test,Copper,3,1,33.3,0.05,0.165,0.28,0.51,0.74,1.2
+Yarmouth,Routine Well Test,Iron,3,2,66.7,0.05,0.05,0.05,0.12666666666666668,0.165,0.28
+Yarmouth,Routine Well Test,Manganese,3,2,66.7,0.0125,0.0125,0.0125,0.017,0.01925,0.026
+Yarmouth,Routine Well Test,Nitrate,3,0,0,0.48,1.24,2,2.66,3.75,5.5
+Yarmouth,Routine Well Test,Sodium,3,0,0,22,23.5,25,28.666666666666668,32,39
+Yarmouth,Routine Well Test,pH,3,0,0,5.7,5.75,5.8,5.8,5.85,5.9
+Yarmouth,VOC,"1,1,1,2-Tetrachloroethane",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"1,1,1-Trichloroethane",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"1,1,2,2-Tetrachloroethane",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"1,1,2-Trichloroethane",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"1,1-Dichloroethane",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"1,1-Dichloroethylene",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"1,1-Dichloropropene",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"1,2,3-Trichlorobenzene",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"1,2,3-Trichloropropane",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"1,2,4-Trichlorobenzene",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"1,2,4-Trimethylbenzene",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"1,2-Dichloroethane",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"1,2-Dichloropropane",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"1,3,5-Trimethylbenzene",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"1,3-Dichloropropane",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"1,3-Dichloropropene",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"2,2-Dichloropropane",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Benzene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Bromobenzene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Bromochloromethane,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Bromodichloromethane,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Bromoform,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Bromomethane,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Carbon Tetrachloride,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Chlorodibromomethane,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Chloroethane,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Chloroform,3,2,66.7,0.25,0.25,0.25,0.6333333333333333,0.825,1.4
+Yarmouth,VOC,Chloromethane,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"Cis-1,2-Dichloroethylene",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Dibromomethane,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Dichlorodifluoromethane,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Dichloromethane,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Ethylbenzene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Fluorotrichloromethane,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Hexachlorobutadiene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Isopropylbenzene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,M-Dichlorobenzene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Methyl Tertiary Butyl Ether,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Monochlorobenzene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,N-Butylbenzene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,N-Propylbenzene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Naphthalene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,O-Chlorotoluene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,O-Dichlorobenzene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,P-Chlorotoluene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,P-Isopropyltoluene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Para-Dichlorobenzene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Sec-Butylbenzene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Styrene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Tert-Butylbenzene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Tetrachloroethylene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Toluene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,"Trans-1,2-Dichloroethylene",3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Trichloroethylene,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Vinyl Chloride,3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
+Yarmouth,VOC,Xylenes (Total),3,3,100,0.25,0.25,0.25,0.25,0.25,0.25
