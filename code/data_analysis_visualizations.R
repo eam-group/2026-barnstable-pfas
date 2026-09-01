@@ -1,8 +1,8 @@
 # ---- header ----
 #
-# author: Hannah Ferriby
+# author: Hannah Ferriby & Sheila Saia
 # date created: 2026-08-27
-# email:  hannah.ferriby@tetratech.com
+# email:  hannah.ferriby@tetratech.com; sheila.saia@tetratech.com
 # 
 # script name: data_analysis_visualizations.R
 # 
@@ -96,6 +96,8 @@ stats_by_family <- data_long %>%
             .groups = "drop")
 
 
+write_csv(stats_by_family, "output/stats_by_family.csv")
+
 stats_by_town <- data_long %>%
   group_by(Town, Family, param_abbrev) %>%
   summarize(n_samples = n(),
@@ -110,6 +112,9 @@ stats_by_town <- data_long %>%
             .groups = "drop")
 
 
+write_csv(stats_by_town, "output/stats_by_town.csv")
+
+
 #---- boxplots ----
 #PFAS
 ggplot() + 
@@ -117,17 +122,21 @@ ggplot() +
                aes(x = Town, y = Result),
                outliers = F) + 
   geom_hline(data = subset(data_long, Family == "PFAS" & is.na(Flag)),
-             aes(yintercept = fed_threshold),
-             color = color_pal[1],
+             aes(yintercept = fed_threshold, color = "Federal"),
              linewidth = 1.2) +
   geom_hline(data = subset(data_long, Family == "PFAS" & is.na(Flag)),
-             aes(yintercept = ma_threshold),
-             color = color_pal[2],
+             aes(yintercept = ma_threshold, color = "MA"),
              linewidth = 1.2) +
   theme_bw() + 
-  facet_wrap(~param_abbrev, scales = "free_y") + 
+  facet_wrap(~param_abbrev, scales = "free_y", nrow = 4) + 
+  scale_color_manual(name = "Threshold",
+                     values = c("Federal" = color_pal[1],
+                                "MA" = color_pal[2])) + 
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1),
-        strip.background = element_rect(fill = color_pal[5]))
+        strip.background = element_rect(fill = color_pal[5]),
+        legend.position = "top")
+
+ggsave("output/boxplot_pfas.jpg", width = 10, height = 8, dpi = 200)
 
 #VOC
 ggplot() + 
@@ -136,7 +145,11 @@ ggplot() +
                outliers = F) + 
   theme_bw() + 
   facet_wrap(~param_abbrev, scales = "free_y") + 
-  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1),
+        strip.background = element_rect(fill = color_pal[5]))
+
+ggsave("output/boxplot_voc.jpg", width = 8, height = 7, dpi = 200)
+
 
 #Well
 ggplot() + 
@@ -145,8 +158,41 @@ ggplot() +
                outliers = F) + 
   theme_bw() + 
   facet_wrap(~param_abbrev, scales = "free_y") + 
-  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1),
+        strip.background = element_rect(fill = color_pal[5]))
 
+ggsave("output/boxplot_well.jpg", width = 8, height = 7, dpi = 200)
+
+
+#----pfo_ vs conductance----
+data_4_wide_figs <- data_long %>% 
+  filter(param_abbrev %in% c("PFOS", "PFOA", "Conductance")) %>%
+  filter(!is.na(Result)) %>%
+  filter(is.na(Flag)) %>%
+  group_by(param_abbrev, date, time, Town, sample_loc) %>%
+  summarize(Result = mean(Result),
+            .groups = "drop") %>% 
+  pivot_wider(id_cols = c("Town", "date", "time", "sample_loc"),
+              names_from = "param_abbrev",
+              values_from = "Result") %>%
+  filter(!is.na(Conductance))
+
+ggplot() +
+  geom_point(data = data_4_wide_figs, aes(x = Conductance, y = PFOA, fill = Town),
+             shape = 21, size = 2) + 
+  theme_bw() +
+  scale_y_log10() + 
+  scale_x_log10() +
+  viridis::scale_fill_viridis(discrete = T)
+
+
+ggplot() +
+  geom_point(data = data_4_wide_figs, aes(x = Conductance, y = PFOS, fill = Town),
+             shape = 21, size = 2) + 
+  theme_bw() +
+  scale_y_log10() + 
+  scale_x_log10() +
+  viridis::scale_fill_viridis(discrete = T)
 
 # ---- pca analysis ----
 # keep variables majority of obs
@@ -218,6 +264,8 @@ ggcorrplot(data_corr_matrix,
            hc.order = TRUE,
            type = "lower",
            lab = TRUE)
+
+ggsave("output/pca_corr_plot.jpg")
 # pfos and pfoa look most correlated with conductance
 
 # final data tidying
@@ -255,6 +303,8 @@ fviz_pca_var(barnstable_pca_fit,
              col.var = "black",
              repel = TRUE,
              title = "")
+
+ggsave("output/pca_plot.jpg")
 # fviz_cos2(barnstable_pca_fit,
 #           choice = "var",
 #           axes = 1:2)
@@ -265,6 +315,9 @@ fviz_pca_var(barnstable_pca_fit,
              gradient.cols = rev(c(color_pal[1], color_pal[3], color_pal[5])),
              repel = TRUE,
              title = "")
+
+ggsave("output/pca_plot_cos2.jpg")
+
 # higher the cos2 value, the better the parameter is represented in the components
 # pfoa and pfos are better respresented compared to ph
 # i'm not sure why conductance is getting dropped in this plot
