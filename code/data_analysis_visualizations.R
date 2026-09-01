@@ -345,14 +345,27 @@ data_long_ros_nds_updated <- data_long_ros |>
 # load in town boundary data
 town_bounds_sf <- sf::st_read(dsn = here::here("data", "spatial_data", "TOWNSSURVEY_POLYM.shp"))
 
+# barnstable co bounds
+bs_co_bounds_sf <- town_bounds_sf |>
+  filter(COUNTY == "BARNSTABLE")
+
 # check
 sf::st_crs(town_bounds_sf) # epsg = 26986 nad83 ma mainland
+
+# plot barnstable co bounds to check
+tm_shape(bs_co_bounds_sf) +
+  tm_polygons(fill = "white") +
+  tm_compass(position = c("top", "left")) +
+  tm_scalebar(position = c("bottom", "center"))
+
+# make a second to keep list
+keep_list_v3 <- c("Conductance", "Nitrate", "pH", "PFOS", "PFOA")
 
 # join spatial data
 data_sf <- data_long |>
   filter(is.na(Flag)) |>
   select(sample_id, Town, param_abbrev, Result) |>
-  filter(param_abbrev %in% keep_list_v2) |>
+  filter(param_abbrev %in% keep_list_v3) |>
   pivot_wider(id_cols = sample_id:Town,
               names_from = param_abbrev,
               values_from = Result) |>
@@ -364,15 +377,41 @@ data_sf <- data_long |>
             mean_pH = mean(pH),
             mean_PFOS = mean(PFOS),
             mean_PFOA = mean(PFOA)) |>
-  left_join(town_bounds_sf, by = "TOWN") |>
+  right_join(bs_co_bounds_sf, by = "TOWN") |>
   st_as_sf(sf_column_name = "geometry")
 
 # plot mean pfos
 tm_shape(data_sf) +
-  tm_polygons("mean_PFOS")
+  tm_polygons(fill = "mean_PFOS") +
+  tm_compass() +
+  tm_scalebar()
 
 # plot mean conductance
 tm_shape(data_sf) +
-  tm_polygons("mean_Conductance")
+  tm_polygons(fill = "mean_Conductance") +
+  tm_compass() +
+  tm_scalebar()
 
 # can do more digging if matt wants to go in this direction more
+
+# matt requested map of pfas6
+pfas6_data_sf <- data_long |>
+  filter(is.na(Flag)) |>
+  select(sample_id, Town, param_abbrev, Result) |>
+  filter(param_abbrev %in% "PFAS6 (Sum)") |>
+  pivot_wider(id_cols = sample_id:Town,
+              names_from = param_abbrev,
+              values_from = Result) |>
+  # na.omit() |>
+  mutate(TOWN = str_to_upper(Town)) |>
+  group_by(TOWN) |>
+  summarize(mean_PFAS6 = mean(`PFAS6 (Sum)`, na.rm = TRUE)) |>
+  right_join(bs_co_bounds_sf, by = "TOWN") |>
+  st_as_sf(sf_column_name = "geometry")
+
+# plot mean pfas6
+tm_shape(pfas6_data_sf) +
+  tm_polygons(fill = "mean_PFAS6") +
+  tm_options(label.na = "ND") +
+  tm_compass() +
+  tm_scalebar()
