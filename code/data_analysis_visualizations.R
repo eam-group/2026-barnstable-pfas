@@ -95,7 +95,6 @@ stats_by_family <- data_long %>%
             max = max(Result),
             .groups = "drop")
 
-
 write_csv(stats_by_family, "output/stats_by_family.csv")
 
 stats_by_town <- data_long %>%
@@ -110,7 +109,6 @@ stats_by_town <- data_long %>%
             quant_75 = quantile(Result, 0.75),
             max = max(Result),
             .groups = "drop")
-
 
 write_csv(stats_by_town, "output/stats_by_town.csv")
 
@@ -254,7 +252,7 @@ data_wide_pca_v2 <- data_long_pca |>
 
 # check for complete rows
 sum(complete.cases(data_wide_pca_v2)) # 86 complete rows...
-nrow(data_wide_pca_v2) # 319
+nrow(data_wide_pca_v2) # 319 (original was 325)
 mean(complete.cases(data_wide_pca_v2)) # 0.2695925
 
 # explore data first
@@ -468,3 +466,169 @@ tm_shape(pfas6_data_sf) +
   tm_options(label.na = "ND") +
   tm_compass() +
   tm_scalebar()
+
+
+# ---- adding in pfas6 and sodium ----
+# need to narrow down parameters more so we have complete rows
+keep_list_v4 <- c("Conductance", "Nitrate", "pH", "PFOS", "PFOA", "PFAS6 (Sum)", "Sodium")
+# matt asked to add in pfas6 and sodium)
+
+# make data wide again
+data_wide_pca_v3 <- data_long_pca |>
+  select(sample_id, Town, param_abbrev, Result_log10) |>
+  filter(param_abbrev %in% keep_list_v4) |>
+  pivot_wider(id_cols = sample_id:Town,
+              names_from = param_abbrev,
+              values_from = Result_log10)
+
+# check for complete rows
+sum(complete.cases(data_wide_pca_v3)) # 50 complete rows...
+nrow(data_wide_pca_v3) # 319 (was 325 originally)
+mean(complete.cases(data_wide_pca_v3)) # 0.1567398
+
+# explore data first
+test = data_wide_pca_v3 |> na.omit() |> select(-sample_id, -Town)
+data_corr_matrix <- cor(scale(test))
+ggcorrplot(data_corr_matrix,
+           hc.order = TRUE,
+           type = "lower",
+           lab = TRUE)
+
+ggsave("output/pca_corr_plot_v2.jpg")
+# pfos and pfoa look most correlated with conductance
+
+# final data tidying
+data_wide_pca_redo <- data_wide_pca_v3 |>
+  na.omit()
+
+# check
+unique(data_wide_pca_redo$Town)
+
+# pca analysis
+barnstable_pca_fit_redo <- prcomp(x = data_wide_pca_redo |> select(-sample_id, -Town),
+                             center = TRUE,
+                             scale. = TRUE)
+# center = TRUE subtracts the mean
+# scale. = TRUE divides by the standard deviation
+# this will make all chem data have same scale
+
+# pca fit summary
+summary(barnstable_pca_fit_redo)
+# first and second components combined explain 59% of total variance
+(barnstable_pca_fit_redo$sdev^2) / sum(barnstable_pca_fit_redo$sdev^2) * 100
+# incremental (non-cumulative) variance explained for each component
+
+# pca plot
+# plot(barnstable_pca_fit_redo)
+biplot(barnstable_pca_fit_redo)
+# similar to cor plot - pfos, pfoa, pfas6 are correlated b/c in same direction
+# since pH is closer to the origin it is not as well represented by components
+# as arrows that are longer in the plot (e.g., pfoa and pfas6)
+# arrows at 90deg from each other have little or no correlation (e.g., ph, sodium, conductance)
+
+# prettier pca plot
+fviz_pca_var(barnstable_pca_fit_redo,
+             col.var = "black",
+             repel = TRUE,
+             title = "")
+
+ggsave("output/pca_plot_v2.jpg")
+# fviz_cos2(barnstable_pca_fit_redo,
+#           choice = "var",
+#           axes = 1:2)
+
+# 
+fviz_pca_var(barnstable_pca_fit_redo,
+             col.var = "cos2",
+             gradient.cols = rev(c(color_pal[1], color_pal[3], color_pal[5])),
+             repel = TRUE,
+             title = "")
+
+ggsave("output/pca_plot_cos2_v2.jpg")
+
+# higher the cos2 value, the better the parameter is represented in the components
+# pfoa and pfos are better represented compared to ph
+
+
+# ---- adding in pfas6 and sodium and taking out conductance ----
+# need to narrow down parameters more so we have complete rows
+keep_list_v5 <- c("Nitrate", "pH", "PFOS", "PFOA", "PFAS6 (Sum)", "Sodium")
+# matt asked to add in pfas6 and sodium)
+
+# make data wide again
+data_wide_pca_v4 <- data_long_pca |>
+  select(sample_id, Town, param_abbrev, Result_log10) |>
+  filter(param_abbrev %in% keep_list_v5) |>
+  pivot_wider(id_cols = sample_id:Town,
+              names_from = param_abbrev,
+              values_from = Result_log10)
+
+# check for complete rows
+sum(complete.cases(data_wide_pca_v4)) # 50 complete rows...
+nrow(data_wide_pca_v4) # 319 (was 325 originally)
+mean(complete.cases(data_wide_pca_v4)) # 0.1567398
+
+# explore data first
+test = data_wide_pca_v4 |> na.omit() |> select(-sample_id, -Town)
+data_corr_matrix <- cor(scale(test))
+ggcorrplot(data_corr_matrix,
+           hc.order = TRUE,
+           type = "lower",
+           lab = TRUE)
+
+ggsave("output/pca_corr_plot_v3.jpg")
+# pfos and pfoa look most correlated with conductance
+
+# final data tidying
+data_wide_pca_redo <- data_wide_pca_v4 |>
+  na.omit()
+
+# check
+unique(data_wide_pca_redo$Town)
+
+# pca analysis
+barnstable_pca_fit_redo <- prcomp(x = data_wide_pca_redo |> select(-sample_id, -Town),
+                                  center = TRUE,
+                                  scale. = TRUE)
+# center = TRUE subtracts the mean
+# scale. = TRUE divides by the standard deviation
+# this will make all chem data have same scale
+
+# pca fit summary
+summary(barnstable_pca_fit_redo)
+# first and second components combined explain 57% of total variance
+# including both conductance and sodium together explains more (59%) of the total
+# variance than either alone, alone for conductance (55%) and alone for sodium ins (57%, just above)
+(barnstable_pca_fit_redo$sdev^2) / sum(barnstable_pca_fit_redo$sdev^2) * 100
+# incremental (non-cumulative) variance explained for each component
+
+# pca plot
+# plot(barnstable_pca_fit_redo)
+biplot(barnstable_pca_fit_redo)
+# similar to cor plot - pfos, pfoa, pfas6 are correlated b/c in same direction
+# since pH is closer to the origin it is not as well represented by components
+# as arrows that are longer in the plot (e.g., pfoa and pfas6)
+# arrows at 90deg from each other have little or no correlation (e.g., ph, sodium, nitrate)
+
+# prettier pca plot
+fviz_pca_var(barnstable_pca_fit_redo,
+             col.var = "black",
+             repel = TRUE,
+             title = "")
+
+ggsave("output/pca_plot_v3.jpg")
+# fviz_cos2(barnstable_pca_fit_redo,
+#           choice = "var",
+#           axes = 1:2)
+
+# 
+fviz_pca_var(barnstable_pca_fit_redo,
+             col.var = "cos2",
+             gradient.cols = rev(c(color_pal[1], color_pal[3], color_pal[5])),
+             repel = TRUE,
+             title = "")
+
+ggsave("output/pca_plot_cos2_v3.jpg")
+
+# higher the cos2 value, the better the parameter is represented in the components
+# pfoa and pfos are better represented compared to ph
