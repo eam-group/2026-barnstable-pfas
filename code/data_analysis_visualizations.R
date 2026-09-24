@@ -39,6 +39,9 @@ meta <- read_xlsx(here::here("data", "Barnstable Water Quality notes.xlsx")) %>%
   filter(`Suggested Abbrev` != "Total Coliform") %>%
   select(-`...6`)
 
+# survey data
+survey <- read_xlsx(here::here("data", "Barnstable_PrivateWellSampling_Survey.xlsx"))
+
 #--- reformat data ----
 #pivot from wide data to long data - did not remove
 data_long <- data %>%
@@ -632,3 +635,351 @@ ggsave("output/pca_plot_cos2_v3.jpg")
 
 # higher the cos2 value, the better the parameter is represented in the components
 # pfoa and pfos are better represented compared to ph
+
+
+#---- survey visualizations ----
+# remove blank survey responses and standardize the response options that are
+# displayed in the survey plots
+survey_plot_theme <- theme_bw() +
+  theme(axis.text.y = element_text(size = 9),
+        panel.grid.major.y = element_blank())
+
+# breakdown by town
+survey_by_town <- survey %>%
+  transmute(response = str_squish(`City/Town`)) %>%
+  filter(!is.na(response), response != "") %>%
+  count(response, sort = TRUE) %>%
+  mutate(response = factor(response, levels = rev(response)))
+
+ggplot(survey_by_town, aes(x = response, y = n)) +
+  geom_col(fill = color_pal[1]) +
+  coord_flip() +
+  survey_plot_theme +
+  labs(x = "Town", y = "Number of respondents")
+
+ggsave("output/survey_by_town.jpg", width = 8, height = 6, dpi = 200)
+
+# preferred method of communication
+survey_contact_method <- survey %>%
+  transmute(response = case_when(
+    str_detect(`Preferred Method of Contact`, regex("mail", ignore_case = TRUE)) ~ "Physical mail",
+    str_detect(`Preferred Method of Contact`, regex("phone", ignore_case = TRUE)) ~ "Phone",
+    str_detect(`Preferred Method of Contact`, regex("text", ignore_case = TRUE)) ~ "Text",
+    str_detect(`Preferred Method of Contact`, regex("email", ignore_case = TRUE)) ~ "Email",
+    T ~ NA_character_
+  )) %>%
+  filter(!is.na(response)) %>%
+  count(response, sort = TRUE) %>%
+  mutate(response = factor(response, levels = rev(response)))
+
+ggplot(survey_contact_method, aes(x = response, y = n)) +
+  geom_col(fill = color_pal[2]) +
+  coord_flip() +
+  survey_plot_theme +
+  labs(x = "Preferred method of communication", y = "Number of respondents")
+
+ggsave("output/survey_contact_method.jpg", width = 8, height = 4, dpi = 200)
+
+# preferred method of signing up for a sampling event
+survey_signup_method <- survey %>%
+  transmute(response = case_when(
+    str_detect(`Preferred Method to Sign Up for a Sampling Event`,
+               regex("internet based portal", ignore_case = TRUE)) ~ "Online portal",
+    str_detect(`Preferred Method to Sign Up for a Sampling Event`,
+               regex("telephone", ignore_case = TRUE)) ~ "Telephone",
+    str_detect(`Preferred Method to Sign Up for a Sampling Event`,
+               regex("preferred means of communication", ignore_case = TRUE)) ~
+      "Preferred communication method",
+    T ~ NA_character_
+  )) %>%
+  filter(!is.na(response)) %>%
+  count(response, sort = TRUE) %>%
+  mutate(response = factor(response, levels = rev(response)))
+
+ggplot(survey_signup_method, aes(x = response, y = n)) +
+  geom_col(fill = color_pal[3]) +
+  coord_flip() +
+  survey_plot_theme +
+  labs(x = "Preferred method to sign up", y = "Number of respondents")
+
+ggsave("output/survey_signup_method.jpg", width = 8, height = 4, dpi = 200)
+
+# ability to collect a water sample
+survey_sample_collection <- survey %>%
+  transmute(response = case_when(
+    str_detect(`Are you able to collect your own water sample or do you require assistance`,
+               regex("able to collect", ignore_case = TRUE)) ~ "Can collect sample",
+    str_detect(`Are you able to collect your own water sample or do you require assistance`,
+               regex("training|demonstration", ignore_case = TRUE)) ~ "Would like training/demonstration",
+    str_detect(`Are you able to collect your own water sample or do you require assistance`,
+               regex("need assistance", ignore_case = TRUE)) ~ "Needs assistance",
+    T ~ NA_character_
+  )) %>%
+  filter(!is.na(response)) %>%
+  count(response, sort = TRUE) %>%
+  mutate(response = factor(response, levels = rev(response)))
+
+ggplot(survey_sample_collection, aes(x = response, y = n)) +
+  geom_col(fill = color_pal[4]) +
+  coord_flip() +
+  survey_plot_theme +
+  labs(x = "Water-sample collection ability", y = "Number of respondents")
+
+ggsave("output/survey_sample_collection.jpg", width = 8, height = 4, dpi = 200)
+
+# well-water sampling in the past year
+survey_recent_sampling <- survey %>%
+  transmute(response = `Has a sample of your well water been analyzed in the past year?`) %>%
+  filter(!is.na(response), response != "") %>%
+  count(response, sort = TRUE) %>%
+  mutate(response = factor(response, levels = rev(response)))
+
+ggplot(survey_recent_sampling, aes(x = response, y = n)) +
+  geom_col(fill = color_pal[1]) +
+  coord_flip() +
+  survey_plot_theme +
+  labs(x = "Well water analyzed in past year", y = "Number of respondents")
+
+ggsave("output/survey_recent_sampling.jpg", width = 8, height = 3, dpi = 200)
+
+# private well use: drinking versus irrigation
+survey_well_use <- survey %>%
+  transmute(well_use = str_to_lower(`My private well is used for: `)) %>%
+  filter(!is.na(well_use), well_use != "") %>%
+  mutate(drinking_use = str_detect(well_use, "drink|consum|cook"),
+         irrigation_use = str_detect(well_use, "irrig|lawn|garden|pool|outside"),
+         response = case_when(
+           drinking_use & irrigation_use ~ "Drinking and irrigation",
+           drinking_use ~ "Drinking only",
+           irrigation_use ~ "Irrigation only",
+           .default = "Other or unclear"
+         )) %>%
+  count(response, sort = TRUE) %>%
+  mutate(response = factor(response, levels = rev(response)))
+
+ggplot(survey_well_use, aes(x = response, y = n)) +
+  geom_col(fill = color_pal[2]) +
+  coord_flip() +
+  survey_plot_theme +
+  labs(x = "Private well use", y = "Number of respondents")
+
+ggsave("output/survey_well_use.jpg", width = 8, height = 4, dpi = 200)
+
+# opinion of drinking-water quality; this question allows multiple selections
+survey_water_quality <- survey %>%
+  transmute(response = `Regarding your opinion of the quality of your drinking water, select any that apply. `) %>%
+  filter(!is.na(response), response != "") %>%
+  separate_rows(response, sep = ";") %>%
+  mutate(response = str_squish(response),
+         response = case_when(
+           str_detect(response, regex("clear and drinkable", ignore_case = TRUE)) ~ "Clear and drinkable",
+           str_detect(response, regex("color issue", ignore_case = TRUE)) ~ "Color issue",
+           str_detect(response, regex("odor issue", ignore_case = TRUE)) ~ "Odor issue",
+           str_detect(response, regex("excessive sediment", ignore_case = TRUE)) ~ "Excessive sediment",
+           str_detect(response, regex("causes staining", ignore_case = TRUE)) ~ "Causes staining",
+           str_detect(response, regex("concerned that there are chemicals", ignore_case = TRUE)) ~
+             "Concerned about chemicals",
+           str_detect(response, regex("gastrointestinal", ignore_case = TRUE)) ~
+             "Possible gastrointestinal issues",
+           .default = "Other comment"
+         )) %>%
+  count(response, sort = TRUE) %>%
+  mutate(response = factor(response, levels = rev(response)))
+
+ggplot(survey_water_quality, aes(x = response, y = n)) +
+  geom_col(fill = color_pal[3]) +
+  coord_flip() +
+  survey_plot_theme +
+  labs(x = "Opinion of drinking-water quality", y = "Number of selections")
+
+ggsave("output/survey_water_quality.jpg", width = 8, height = 5, dpi = 200)
+
+# septic system
+survey_septic <- survey %>%
+  transmute(response = `Do you have a septic system`) %>%
+  filter(!is.na(response), response != "") %>%
+  count(response, sort = TRUE) %>%
+  mutate(response = factor(response, levels = rev(response)))
+
+ggplot(survey_septic, aes(x = response, y = n)) +
+  geom_col(fill = color_pal[4]) +
+  coord_flip() +
+  survey_plot_theme +
+  labs(x = "Septic system", y = "Number of respondents")
+
+ggsave("output/survey_septic.jpg", width = 8, height = 3, dpi = 200)
+
+
+#---- survey mapping ----
+# combine Barnstable villages with the Town of Barnstable and combine village
+# responses with their corresponding town before calculating town percentages
+survey_for_mapping <- survey %>%
+  transmute(TOWN = case_when(
+    str_to_upper(str_squish(`City/Town`)) %in%
+      c("CENTERVILLE", "COTUIT", "CUMMAQUID", "HYANNIS", "MARSTONS MILLS",
+        "WEST BARNSTABLE") ~ "BARNSTABLE",
+    str_to_upper(str_squish(`City/Town`)) == "EAST SANDWICH" ~ "SANDWICH",
+    str_to_upper(str_squish(`City/Town`)) == "SOUTH WELLFLEET" ~ "WELLFLEET",
+    .default = str_to_upper(str_squish(`City/Town`))),
+  can_collect = case_when(
+    str_detect(`Are you able to collect your own water sample or do you require assistance`,
+               regex("able to collect", ignore_case = TRUE)) ~ TRUE,
+    !is.na(`Are you able to collect your own water sample or do you require assistance`) ~ FALSE,
+    T ~ NA),
+  has_septic = case_when(
+    `Do you have a septic system` == "Yes" ~ TRUE,
+    `Do you have a septic system` %in% c("No", "I don't know") ~ FALSE,
+    T ~ NA),
+  sampled_past_year = case_when(
+    `Has a sample of your well water been analyzed in the past year?` == "Yes" ~ TRUE,
+    `Has a sample of your well water been analyzed in the past year?` == "No" ~ FALSE,
+    T ~ NA),
+  drinking_use = case_when(
+    str_detect(`My private well is used for: `, regex("drink|consum|cook", ignore_case = TRUE)) ~ TRUE,
+    !is.na(`My private well is used for: `) ~ FALSE,
+    T ~ NA),
+  irrigation_use = case_when(
+    str_detect(`My private well is used for: `,
+               regex("irrig|lawn|garden|pool|outside", ignore_case = TRUE)) ~ TRUE,
+    !is.na(`My private well is used for: `) ~ FALSE,
+    T ~ NA),
+  chemical_concern = case_when(
+    str_detect(`Regarding your opinion of the quality of your drinking water, select any that apply. `,
+               regex("concerned that there are chemicals", ignore_case = TRUE)) ~ TRUE,
+    !is.na(`Regarding your opinion of the quality of your drinking water, select any that apply. `) ~ FALSE,
+    T ~ NA),
+  staining_issue = case_when(
+    str_detect(`Regarding your opinion of the quality of your drinking water, select any that apply. `,
+               regex("causes staining", ignore_case = TRUE)) ~ TRUE,
+    !is.na(`Regarding your opinion of the quality of your drinking water, select any that apply. `) ~ FALSE,
+    T ~ NA),
+  sediment_issue = case_when(
+    str_detect(`Regarding your opinion of the quality of your drinking water, select any that apply. `,
+               regex("excessive sediment", ignore_case = TRUE)) ~ TRUE,
+    !is.na(`Regarding your opinion of the quality of your drinking water, select any that apply. `) ~ FALSE,
+    T ~ NA),
+  odor_issue = case_when(
+    str_detect(`Regarding your opinion of the quality of your drinking water, select any that apply. `,
+               regex("odor issue", ignore_case = TRUE)) ~ TRUE,
+    !is.na(`Regarding your opinion of the quality of your drinking water, select any that apply. `) ~ FALSE,
+    T ~ NA),
+  color_issue = case_when(
+    str_detect(`Regarding your opinion of the quality of your drinking water, select any that apply. `,
+               regex("color issue", ignore_case = TRUE)) ~ TRUE,
+    !is.na(`Regarding your opinion of the quality of your drinking water, select any that apply. `) ~ FALSE,
+    T ~ NA)) %>%
+  filter(!is.na(TOWN), TOWN != "")
+
+survey_by_town_map <- survey_for_mapping %>%
+  group_by(TOWN) %>%
+  summarize(n_respondents = n(),
+            percent_can_collect = mean(can_collect, na.rm = TRUE) * 100,
+            percent_septic = mean(has_septic, na.rm = TRUE) * 100,
+            percent_sampled_past_year = mean(sampled_past_year, na.rm = TRUE) * 100,
+            percent_drinking_use = mean(drinking_use, na.rm = TRUE) * 100,
+            percent_irrigation_use = mean(irrigation_use, na.rm = TRUE) * 100,
+            percent_both_uses = mean(drinking_use & irrigation_use, na.rm = TRUE) * 100,
+            percent_chemical_concern = mean(chemical_concern, na.rm = TRUE) * 100,
+            percent_staining_issue = mean(staining_issue, na.rm = TRUE) * 100,
+            percent_sediment_issue = mean(sediment_issue, na.rm = TRUE) * 100,
+            percent_odor_issue = mean(odor_issue, na.rm = TRUE) * 100,
+            percent_color_issue = mean(color_issue, na.rm = TRUE) * 100,
+            .groups = "drop") %>%
+  right_join(bs_co_bounds_sf, by = "TOWN") %>%
+  st_as_sf(sf_column_name = "geometry")
+
+write_csv(st_drop_geometry(survey_by_town_map), "output/survey_by_town_map.csv")
+
+# number of survey respondents by town
+tm_shape(survey_by_town_map) +
+  tm_polygons(fill = "n_respondents", title = "Survey respondents",
+  palette = color_pal[c(5, 1)], 
+  fill.legend = tm_legend(position = tm_pos_out(cell.h = "right", 
+                                                cell.v = "center"))) +
+  tm_options(label.na = "No responses") +
+  tm_compass() +
+  tm_scalebar()
+
+# percent of respondents able to collect their own sample
+tm_shape(survey_by_town_map) +
+  tm_polygons(fill = "percent_can_collect", title = "Can collect own sample (%)",
+  palette = color_pal[c(5, 2)], 
+  fill.legend = tm_legend(position = tm_pos_out(cell.h = "right", 
+                                                cell.v = "center"))) +
+  tm_options(label.na = "No responses") +
+  tm_compass() +
+  tm_scalebar()
+
+# percent of respondents with a septic system
+tm_shape(survey_by_town_map) +
+  tm_polygons(fill = "percent_septic", title = "Has septic system (%)",
+  palette = color_pal[c(5, 3)]) +
+  tm_options(label.na = "No responses") +
+  tm_compass() +
+  tm_scalebar() 
+
+# percent of respondents whose well water was sampled in the past year
+tm_shape(survey_by_town_map) +
+  tm_polygons(fill = "percent_sampled_past_year", title = "Well sampled in past year (%)",
+  palette = color_pal[c(5, 4)]) +
+  tm_options(label.na = "No responses") +
+  tm_compass() +
+  tm_scalebar() 
+
+# private-well use by town
+tm_shape(survey_by_town_map) +
+  tm_polygons(fill = "percent_drinking_use", title = "Well used for drinking (%)",
+  palette = color_pal[c(5, 1)]) +
+  tm_options(label.na = "No responses") +
+  tm_compass() +
+  tm_scalebar() 
+
+tm_shape(survey_by_town_map) +
+  tm_polygons(fill = "percent_irrigation_use", title = "Well used for irrigation (%)",
+  palette = color_pal[c(5, 2)]) +
+  tm_options(label.na = "No responses") +
+  tm_compass() +
+  tm_scalebar() 
+
+tm_shape(survey_by_town_map) +
+  tm_polygons(fill = "percent_both_uses", title = "Well used for both (%)",
+  palette = color_pal[c(5, 3)]) +
+  tm_options(label.na = "No responses") +
+  tm_compass() +
+  tm_scalebar() 
+
+# reported drinking-water quality concerns by town
+tm_shape(survey_by_town_map) +
+  tm_polygons(fill = "percent_chemical_concern", title = "Concerned about chemicals (%)",
+  palette = color_pal[c(5, 1)]) +
+  tm_options(label.na = "No responses") +
+  tm_compass() +
+  tm_scalebar() 
+
+tm_shape(survey_by_town_map) +
+  tm_polygons(fill = "percent_staining_issue", title = "Reports staining (%)",
+  palette = color_pal[c(5, 2)]) +
+  tm_options(label.na = "No responses") +
+  tm_compass() +
+  tm_scalebar() 
+
+tm_shape(survey_by_town_map) +
+  tm_polygons(fill = "percent_sediment_issue", title = "Reports sediment (%)",
+  palette = color_pal[c(5, 3)]) +
+  tm_options(label.na = "No responses") +
+  tm_compass() +
+  tm_scalebar() 
+
+tm_shape(survey_by_town_map) +
+  tm_polygons(fill = "percent_odor_issue", title = "Reports odor (%)",
+  palette = color_pal[c(5, 4)]) +
+  tm_options(label.na = "No responses") +
+  tm_compass() +
+  tm_scalebar() 
+
+tm_shape(survey_by_town_map) +
+  tm_polygons(fill = "percent_color_issue", title = "Reports color issue (%)",
+  palette = color_pal[c(5, 1)]) +
+  tm_options(label.na = "No responses") +
+  tm_compass() +
+  tm_scalebar() 
