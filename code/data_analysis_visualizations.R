@@ -649,163 +649,350 @@ survey_by_town <- survey %>%
   transmute(response = str_squish(`City/Town`)) %>%
   filter(!is.na(response), response != "") %>%
   count(response, sort = TRUE) %>%
-  mutate(response = factor(response, levels = rev(response)))
+  mutate(response = case_when(response == "hyannis" ~ "Hyannis",
+                              .default = response),
+         response = factor(response, levels = rev(response)),
+         n_label = str_c("n = ", n))
 
 ggplot(survey_by_town, aes(x = response, y = n)) +
-  geom_col(fill = color_pal[1]) +
-  coord_flip() +
+  geom_col(fill = color_pal[1], color = "black") +
+  geom_text(aes(label = n_label), vjust = 0.5, hjust = -0.25, color = "black") +
+  coord_flip(ylim = c(0, 150)) +
   survey_plot_theme +
-  labs(x = "Town", y = "Number of respondents")
+  labs(x = "Town", y = "Number of Respondents")
 
 ggsave("output/survey_by_town.jpg", width = 8, height = 6, dpi = 200)
 
+
 # preferred method of communication
+# unique(survey$`Preferred Method of Contact`)
 survey_contact_method <- survey %>%
-  transmute(response = case_when(
-    str_detect(`Preferred Method of Contact`, regex("mail", ignore_case = TRUE)) ~ "Physical mail",
-    str_detect(`Preferred Method of Contact`, regex("phone", ignore_case = TRUE)) ~ "Phone",
-    str_detect(`Preferred Method of Contact`, regex("text", ignore_case = TRUE)) ~ "Text",
-    str_detect(`Preferred Method of Contact`, regex("email", ignore_case = TRUE)) ~ "Email",
-    T ~ NA_character_
-  )) %>%
+  transmute(orig_response = `Preferred Method of Contact`,
+            response = case_when(
+              orig_response == "Email (this method will involve receiving electronic documents (PDF format) as well as text)" | orig_response == "Email" ~ "Email",
+              orig_response == "Physical Mail" ~ "Physical mail",
+              orig_response == "Phone" ~ "Phone",
+              orig_response == "Text my phone number" ~ "Text",
+              orig_response == "text" ~ "Text",
+              orig_response == "Phone or text" ~ "Phone or text",
+              # str_detect(`Preferred Method of Contact`, regex("mail", ignore_case = TRUE)) ~ "Physical mail",
+              # str_detect(`Preferred Method of Contact`, regex("phone", ignore_case = TRUE)) ~ "Phone",
+              # str_detect(`Preferred Method of Contact`, regex("text", ignore_case = TRUE)) ~ "Text",
+              # str_detect(`Preferred Method of Contact`, regex("email", ignore_case = TRUE)) ~ "Email",
+              T ~ NA_character_
+            )) %>%
   filter(!is.na(response)) %>%
   count(response, sort = TRUE) %>%
-  mutate(response = factor(response, levels = rev(response)))
+  mutate(response = factor(response, levels = rev(response)),
+         n_label = str_c("n = ", n))
 
 ggplot(survey_contact_method, aes(x = response, y = n)) +
-  geom_col(fill = color_pal[2]) +
-  coord_flip() +
+  geom_col(fill = color_pal[2], color = "black") +
+  geom_text(aes(label = n_label), vjust = 0.5, hjust = -0.25, color = "black") +
+  coord_flip(ylim = c(0, 700)) +
   survey_plot_theme +
-  labs(x = "Preferred method of communication", y = "Number of respondents")
+  labs(x = "Preferred Method of Communication", y = "Number of Respondents")
 
 ggsave("output/survey_contact_method.jpg", width = 8, height = 4, dpi = 200)
 
-# preferred method of signing up for a sampling event
-survey_signup_method <- survey %>%
-  transmute(response = case_when(
-    str_detect(`Preferred Method to Sign Up for a Sampling Event`,
-               regex("internet based portal", ignore_case = TRUE)) ~ "Online portal",
-    str_detect(`Preferred Method to Sign Up for a Sampling Event`,
-               regex("telephone", ignore_case = TRUE)) ~ "Telephone",
-    str_detect(`Preferred Method to Sign Up for a Sampling Event`,
-               regex("preferred means of communication", ignore_case = TRUE)) ~
-      "Preferred communication method",
+
+# preferred method of communication by town
+survey_contact_method_by_town <- survey %>%
+  transmute(city_town = `City/Town`,
+            orig_response = `Preferred Method of Contact`,
+            response = case_when(
+              orig_response == "Email (this method will involve receiving electronic documents (PDF format) as well as text)" | orig_response == "Email" ~ "Email",
+              orig_response == "Physical Mail" ~ "Physical mail",
+              orig_response == "Phone" ~ "Phone",
+              orig_response == "Text my phone number" ~ "Text",
+              orig_response == "text" ~ "Text",
+              orig_response == "Phone or text" ~ "Phone or text",
+              # str_detect(`Preferred Method of Contact`, regex("mail", ignore_case = TRUE)) ~ "Physical mail",
+              # str_detect(`Preferred Method of Contact`, regex("phone", ignore_case = TRUE)) ~ "Phone",
+              # str_detect(`Preferred Method of Contact`, regex("text", ignore_case = TRUE)) ~ "Text",
+              # str_detect(`Preferred Method of Contact`, regex("email", ignore_case = TRUE)) ~ "Email",
     T ~ NA_character_
   )) %>%
   filter(!is.na(response)) %>%
+  count(response, city_town, sort = TRUE) %>%
+  mutate(city_town = case_when(city_town == "hyannis" ~ "Hyannis",
+                              .default = city_town),
+         #response = factor(response, levels = rev(response)),
+         n_label = str_c("n = ", n))
+
+ggplot(survey_contact_method_by_town, aes(x = response, y = n)) +
+  geom_col(fill = color_pal[2], color = "black") +
+  geom_text(aes(label = n_label), vjust = 0.5, hjust = -0.25, color = "black") +
+  coord_flip(ylim = c(0, 700)) +
+  facet_wrap(~ city_town) +
+  survey_plot_theme +
+  labs(x = "Preferred Method of Communication", y = "Number of Respondents")
+
+ggsave("output/survey_contact_method_by_town.jpg", width = 10, height = 8, dpi = 200)
+
+
+# preferred method of signing up for a sampling event
+# unique(survey$`Preferred Method to Sign Up for a Sampling Event`)
+survey_signup_method <- survey %>%
+  transmute(orig_response = `Preferred Method to Sign Up for a Sampling Event`,
+            orig_c_m = `Preferred Method of Contact`,
+            draft_response = case_when(
+              str_detect(`Preferred Method to Sign Up for a Sampling Event`,
+                         regex("internet based portal", ignore_case = TRUE)) ~ "Online portal",
+              str_detect(`Preferred Method to Sign Up for a Sampling Event`,
+                         regex("telephone|phone", ignore_case = TRUE)) ~ "Phone",
+              str_detect(`Preferred Method to Sign Up for a Sampling Event`,
+                         regex("preferred means of communication", ignore_case = TRUE)) ~
+                "Preferred communication method",
+              .default = NA_character_),
+            contact_method = case_when(
+              orig_c_m == "Email (this method will involve receiving electronic documents (PDF format) as well as text)" | orig_response == "Email" ~ "Email",
+              orig_c_m == "Physical Mail" ~ "Physical mail",
+              orig_c_m == "Phone" ~ "Phone",
+              orig_c_m == "Text my phone number" ~ "Text",
+              orig_c_m == "text" ~ "Text",
+              orig_c_m == "Phone or text" ~ "Phone or text",
+              # str_detect(`Preferred Method of Contact`, regex("mail", ignore_case = TRUE)) ~ "Physical mail",
+              # str_detect(`Preferred Method of Contact`, regex("phone", ignore_case = TRUE)) ~ "Phone",
+              # str_detect(`Preferred Method of Contact`, regex("text", ignore_case = TRUE)) ~ "Text",
+              # str_detect(`Preferred Method of Contact`, regex("email", ignore_case = TRUE)) ~ "Email",
+              .default = NA_character_),
+            response = case_when(draft_response == "Preferred communication method" ~ contact_method,
+                                .default = draft_response)) %>%
+  filter(!is.na(response)) %>%
   count(response, sort = TRUE) %>%
-  mutate(response = factor(response, levels = rev(response)))
+  mutate(response = factor(response, levels = rev(response)),
+         n_label = str_c("n = ", n))
 
 ggplot(survey_signup_method, aes(x = response, y = n)) +
-  geom_col(fill = color_pal[3]) +
-  coord_flip() +
+  geom_col(fill = color_pal[3], color = "black") +
+  geom_text(aes(label = n_label), vjust = 0.5, hjust = -0.25, color = "black") +
+  coord_flip(ylim = c(0, 700)) +
   survey_plot_theme +
-  labs(x = "Preferred method to sign up", y = "Number of respondents")
+  labs(x = "Preferred Method to Sign Up", y = "Number of Respondents")
 
 ggsave("output/survey_signup_method.jpg", width = 8, height = 4, dpi = 200)
 
+
+# preferred method of signing up for a sampling event by town
+survey_signup_method_by_town <- survey %>%
+  transmute(city_town = `City/Town`,
+            orig_response = `Preferred Method to Sign Up for a Sampling Event`,
+            orig_c_m = `Preferred Method of Contact`,
+            draft_response = case_when(
+              str_detect(`Preferred Method to Sign Up for a Sampling Event`,
+                         regex("internet based portal", ignore_case = TRUE)) ~ "Online portal",
+              str_detect(`Preferred Method to Sign Up for a Sampling Event`,
+                         regex("telephone|phone", ignore_case = TRUE)) ~ "Phone",
+              str_detect(`Preferred Method to Sign Up for a Sampling Event`,
+                         regex("preferred means of communication", ignore_case = TRUE)) ~
+                "Preferred communication method",
+              .default = NA_character_),
+            contact_method = case_when(
+              orig_c_m == "Email (this method will involve receiving electronic documents (PDF format) as well as text)" | orig_response == "Email" ~ "Email",
+              orig_c_m == "Physical Mail" ~ "Physical mail",
+              orig_c_m == "Phone" ~ "Phone",
+              orig_c_m == "Text my phone number" ~ "Text",
+              orig_c_m == "text" ~ "Text",
+              orig_c_m == "Phone or text" ~ "Phone or text",
+              # str_detect(`Preferred Method of Contact`, regex("mail", ignore_case = TRUE)) ~ "Physical mail",
+              # str_detect(`Preferred Method of Contact`, regex("phone", ignore_case = TRUE)) ~ "Phone",
+              # str_detect(`Preferred Method of Contact`, regex("text", ignore_case = TRUE)) ~ "Text",
+              # str_detect(`Preferred Method of Contact`, regex("email", ignore_case = TRUE)) ~ "Email",
+              .default = NA_character_),
+            response = case_when(draft_response == "Preferred communication method" ~ contact_method,
+                                 .default = draft_response)) %>%
+  filter(!is.na(response)) %>%
+  count(response, city_town, sort = TRUE) %>%
+  mutate(city_town = case_when(city_town == "hyannis" ~ "Hyannis",
+                               .default = city_town),
+         #response = factor(response, levels = rev(response)),
+         n_label = str_c("n = ", n))
+
+ggplot(survey_signup_method_by_town, aes(x = response, y = n)) +
+  geom_col(fill = color_pal[3], color = "black") +
+  geom_text(aes(label = n_label), vjust = 0.5, hjust = -0.25, color = "black") +
+  coord_flip(ylim = c(0, 150)) +
+  facet_wrap(~ city_town) +
+  survey_plot_theme +
+  labs(x = "Preferred Method to Sign Up", y = "Number of Respondents")
+
+ggsave("output/survey_signup_method_by_town.jpg", width = 11, height = 8, dpi = 200)
+
+
 # ability to collect a water sample
+# unique(survey$`Are you able to collect your own water sample or do you require assistance`)
 survey_sample_collection <- survey %>%
-  transmute(response = case_when(
+  transmute(orig_response = `Are you able to collect your own water sample or do you require assistance`,
+    response = case_when(
     str_detect(`Are you able to collect your own water sample or do you require assistance`,
                regex("able to collect", ignore_case = TRUE)) ~ "Can collect sample",
     str_detect(`Are you able to collect your own water sample or do you require assistance`,
-               regex("training|demonstration", ignore_case = TRUE)) ~ "Would like training/demonstration",
+               regex("training|demonstration", ignore_case = TRUE)) ~ "Needs training/demonstration",
     str_detect(`Are you able to collect your own water sample or do you require assistance`,
                regex("need assistance", ignore_case = TRUE)) ~ "Needs assistance",
     T ~ NA_character_
   )) %>%
   filter(!is.na(response)) %>%
   count(response, sort = TRUE) %>%
-  mutate(response = factor(response, levels = rev(response)))
+  mutate(response = factor(response, levels = rev(response)),
+         n_label = str_c("n = ", n))
 
 ggplot(survey_sample_collection, aes(x = response, y = n)) +
-  geom_col(fill = color_pal[4]) +
-  coord_flip() +
+  geom_col(fill = color_pal[4], color = "black") +
+  geom_text(aes(label = n_label), vjust = 0.5, hjust = -0.25, color = "black") +
+  coord_flip(ylim = c(0, 750)) +
   survey_plot_theme +
-  labs(x = "Water-sample collection ability", y = "Number of respondents")
+  labs(x = "Water-sample Collection Ability", y = "Number of Respondents")
 
 ggsave("output/survey_sample_collection.jpg", width = 8, height = 4, dpi = 200)
 
+
 # well-water sampling in the past year
+# unique(survey$`Has a sample of your well water been analyzed in the past year?`)
 survey_recent_sampling <- survey %>%
   transmute(response = `Has a sample of your well water been analyzed in the past year?`) %>%
   filter(!is.na(response), response != "") %>%
   count(response, sort = TRUE) %>%
-  mutate(response = factor(response, levels = rev(response)))
+  mutate(response = factor(response, levels = rev(response)),
+         n_label = str_c("n = ", n))
 
 ggplot(survey_recent_sampling, aes(x = response, y = n)) +
-  geom_col(fill = color_pal[1]) +
-  coord_flip() +
+  geom_col(fill = color_pal[1], color = "black") +
+  geom_text(aes(label = n_label), vjust = 0.5, hjust = -0.25, color = "black") +
+  coord_flip(ylim = c(0, 750)) +
   survey_plot_theme +
-  labs(x = "Well water analyzed in past year", y = "Number of respondents")
+  labs(x = "Well Water Analyzed in the Past Year", y = "Number of Respondents")
 
 ggsave("output/survey_recent_sampling.jpg", width = 8, height = 3, dpi = 200)
 
+
 # private well use: drinking versus irrigation
+# unique(survey$`My private well is used for: `)
 survey_well_use <- survey %>%
   transmute(well_use = str_to_lower(`My private well is used for: `)) %>%
   filter(!is.na(well_use), well_use != "") %>%
   mutate(drinking_use = str_detect(well_use, "drink|consum|cook"),
-         irrigation_use = str_detect(well_use, "irrig|lawn|garden|pool|outside"),
-         response = case_when(
+         irrigation_use = str_detect(well_use, "irrig|lawn|garden|pool|outside|watering"),
+         draft_response = case_when(
            drinking_use & irrigation_use ~ "Drinking and irrigation",
            drinking_use ~ "Drinking only",
            irrigation_use ~ "Irrigation only",
-           .default = "Other or unclear"
-         )) %>%
+           .default = "Other or unclear"),
+         response = case_when(well_use == "never drink well water" ~ "Other or unclear",
+                              well_use == "all house water but don't drink it" ~ "Other or unclear",
+                              well_use == "everything except drinking, for most people" ~ "Other or unclear",
+                              well_use == "i have a spring that was once used for drinking water" ~ "Other or unclear",
+                              well_use == "everything but drinking" ~ "Other or unclear",
+                              well_use == "not currently in use but desire to use for irrigation of vegetable garden and fruit trees
+" ~ "Other or unclear",
+                              well_use == "irrigation, organic gardening, showering, cooking, and more." ~ "Other or unclear",
+                              well_use == "ice making, showers, brushing, irrigation" ~ "Drinking and irrigation",
+                              well_use == "irrigation, consumable plants/veggies, small pool" ~ "Irrigation only",
+                              .default = draft_response)) %>%
   count(response, sort = TRUE) %>%
-  mutate(response = factor(response, levels = rev(response)))
+  mutate(response = factor(response, levels = rev(response)),
+         n_label = str_c("n = ", n))
 
 ggplot(survey_well_use, aes(x = response, y = n)) +
-  geom_col(fill = color_pal[2]) +
-  coord_flip() +
+  geom_col(fill = color_pal[2], color = "black") +
+  geom_text(aes(label = n_label), vjust = 0.5, hjust = -0.25, color = "black") +
+  coord_flip(ylim = c(0, 750)) +
   survey_plot_theme +
-  labs(x = "Private well use", y = "Number of respondents")
+  labs(x = "Private Well Use", y = "Number of Respondents")
 
 ggsave("output/survey_well_use.jpg", width = 8, height = 4, dpi = 200)
 
+
 # opinion of drinking-water quality; this question allows multiple selections
+# unique(survey$`Regarding your opinion of the quality of your drinking water, select any that apply. `)
 survey_water_quality <- survey %>%
-  transmute(response = `Regarding your opinion of the quality of your drinking water, select any that apply. `) %>%
-  filter(!is.na(response), response != "") %>%
-  separate_rows(response, sep = ";") %>%
-  mutate(response = str_squish(response),
+  transmute(orig_response = `Regarding your opinion of the quality of your drinking water, select any that apply. `) %>%
+  filter(!is.na(orig_response), orig_response != "") %>%
+  separate_rows(orig_response, sep = ";") %>%
+  mutate(orig_response = str_squish(orig_response),
+         orig_response = if_else(str_length(orig_response) == 0, "empty", orig_response),
          response = case_when(
-           str_detect(response, regex("clear and drinkable", ignore_case = TRUE)) ~ "Clear and drinkable",
-           str_detect(response, regex("color issue", ignore_case = TRUE)) ~ "Color issue",
-           str_detect(response, regex("odor issue", ignore_case = TRUE)) ~ "Odor issue",
-           str_detect(response, regex("excessive sediment", ignore_case = TRUE)) ~ "Excessive sediment",
-           str_detect(response, regex("causes staining", ignore_case = TRUE)) ~ "Causes staining",
-           str_detect(response, regex("concerned that there are chemicals", ignore_case = TRUE)) ~
+           str_detect(orig_response, regex("clear and drinkable", ignore_case = TRUE)) ~ "Clear and drinkable",
+           str_detect(orig_response, regex("color issue", ignore_case = TRUE)) ~ "Color issue",
+           str_detect(orig_response, regex("odor issue", ignore_case = TRUE)) ~ "Odor issue",
+           str_detect(orig_response, regex("excessive sediment", ignore_case = TRUE)) ~ "Excessive sediment",
+           str_detect(orig_response, regex("causes staining", ignore_case = TRUE)) ~ "Causes staining",
+           str_detect(orig_response, regex("concerned that there are chemicals", ignore_case = TRUE)) ~
              "Concerned about chemicals",
-           str_detect(response, regex("gastrointestinal", ignore_case = TRUE)) ~
+           str_detect(orig_response, regex("gastrointestinal", ignore_case = TRUE)) ~
              "Possible gastrointestinal issues",
-           .default = "Other comment"
-         )) %>%
+           str_detect(orig_response, regex("empty", ignore_case = FALSE)) ~ NA_character_,
+           .default = "Other comment")) %>%
+  filter(!is.na(response)) %>%
   count(response, sort = TRUE) %>%
-  mutate(response = factor(response, levels = rev(response)))
+  mutate(response = factor(response, levels = rev(response)),
+         n_label = str_c("n = ", n))
 
 ggplot(survey_water_quality, aes(x = response, y = n)) +
-  geom_col(fill = color_pal[3]) +
-  coord_flip() +
+  geom_col(fill = color_pal[3], color = "black") +
+  geom_text(aes(label = n_label), vjust = 0.5, hjust = -0.25, color = "black") +
+  coord_flip(ylim = c(0, 650)) +
   survey_plot_theme +
-  labs(x = "Opinion of drinking-water quality", y = "Number of selections")
+  labs(x = "Opinion of Drinking-water Quality", y = "Number of Selections")
 
 ggsave("output/survey_water_quality.jpg", width = 8, height = 5, dpi = 200)
 
+
+# opinion of drinking-water quality; this question allows multiple selections by town
+# unique(survey$`Regarding your opinion of the quality of your drinking water, select any that apply. `)
+survey_water_quality_by_town <- survey %>%
+  transmute(city_town = `City/Town`,
+            orig_response = `Regarding your opinion of the quality of your drinking water, select any that apply. `) %>%
+  filter(!is.na(orig_response), orig_response != "") %>%
+  separate_rows(orig_response, sep = ";") %>%
+  mutate(orig_response = str_squish(orig_response),
+         orig_response = if_else(str_length(orig_response) == 0, "empty", orig_response),
+         response = case_when(
+           str_detect(orig_response, regex("clear and drinkable", ignore_case = TRUE)) ~ "Clear and drinkable",
+           str_detect(orig_response, regex("color issue", ignore_case = TRUE)) ~ "Color issue",
+           str_detect(orig_response, regex("odor issue", ignore_case = TRUE)) ~ "Odor issue",
+           str_detect(orig_response, regex("excessive sediment", ignore_case = TRUE)) ~ "Excessive sediment",
+           str_detect(orig_response, regex("causes staining", ignore_case = TRUE)) ~ "Causes staining",
+           str_detect(orig_response, regex("concerned that there are chemicals", ignore_case = TRUE)) ~
+             "Concerned about chemicals",
+           str_detect(orig_response, regex("gastrointestinal", ignore_case = TRUE)) ~
+             "Possible gastrointestinal issues",
+           str_detect(orig_response, regex("empty", ignore_case = FALSE)) ~ NA_character_,
+           .default = "Other comment")) %>%
+  filter(!is.na(response)) %>%
+  count(response, city_town, sort = TRUE) %>%
+  mutate(city_town = case_when(city_town == "hyannis" ~ "Hyannis",
+                               .default = city_town),
+         #response = factor(response, levels = rev(response)),
+         n_label = str_c("n = ", n))
+
+ggplot(survey_water_quality_by_town, aes(x = response, y = n)) +
+  geom_col(fill = color_pal[3], color = "black") +
+  geom_text(aes(label = n_label), vjust = 0.5, hjust = -0.25, color = "black") +
+  coord_flip(ylim = c(0, 150)) +
+  facet_wrap(~ city_town) +
+  survey_plot_theme +
+  labs(x = "Opinion of Drinking-water Quality", y = "Number of Selections")
+
+ggsave("output/survey_water_quality_by_town.jpg", width = 11, height = 8, dpi = 200)
+
+
 # septic system
+# unique(survey$`Do you have a septic system`)
 survey_septic <- survey %>%
   transmute(response = `Do you have a septic system`) %>%
   filter(!is.na(response), response != "") %>%
   count(response, sort = TRUE) %>%
-  mutate(response = factor(response, levels = rev(response)))
+  mutate(response = factor(response, levels = rev(response)),
+         n_label = str_c("n = ", n))
 
 ggplot(survey_septic, aes(x = response, y = n)) +
-  geom_col(fill = color_pal[4]) +
-  coord_flip() +
+  geom_col(fill = color_pal[4], color = "black") +
+  geom_text(aes(label = n_label), vjust = 0.5, hjust = -0.25, color = "black") +
+  coord_flip(ylim = c(0, 750)) +
   survey_plot_theme +
-  labs(x = "Septic system", y = "Number of respondents")
+  labs(x = "Septic System", y = "Number of Respondents")
 
 ggsave("output/survey_septic.jpg", width = 8, height = 3, dpi = 200)
 
