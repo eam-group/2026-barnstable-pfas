@@ -869,29 +869,39 @@ ggplot(survey_recent_sampling, aes(x = response, y = n)) +
 ggsave("output/survey_recent_sampling.jpg", width = 8, height = 3, dpi = 200)
 
 
-# private well use: drinking versus irrigation
-# unique(survey$`My private well is used for: `)
+# private well use: consumption versus irrigation/outdoor use
+#The response options divide use into consumption and irrigation/outdoor use.
+is_consumption_use <- function(x) {
+  well_use <- str_to_lower(str_squish(x))
+  current_use <- !str_detect(well_use, regex("\\b(?:not currently|no longer|not) in use\\b", ignore_case = TRUE))
+  all_water_uses <- str_detect(well_use, regex("\\ball\\s+water\\s+uses?\\b", ignore_case = TRUE))
+  drinking_use <- str_detect(well_use, regex("\\bdrink(?:ing)?\\b", ignore_case = TRUE)) &
+    !str_detect(well_use, regex("\\b(never|do not|don't|does not|doesn't|not)\\b.*\\bdrink(?:ing)?\\b|\\b(?:everything|all)\\b.*\\b(?:except|but)\\b.*\\bdrink(?:ing)?\\b|\\b(?:once|previously)\\b.*\\bused\\b.*\\bdrink(?:ing)?\\b", ignore_case = TRUE))
+  other_consumption_use <- str_detect(well_use,
+                                      regex("\\b(cook(?:ing)?|ice(?:[ -]making)?|brush(?:ing)?(?: my)? teeth)\\b|\\bfor (?:human )?consumption\\b", ignore_case = TRUE))
+
+  current_use & (all_water_uses | drinking_use | other_consumption_use)
+}
+
+is_irrigation_use <- function(x) {
+  well_use <- str_to_lower(str_squish(x))
+  current_use <- !str_detect(well_use, regex("\\b(?:not currently|no longer|not) in use\\b", ignore_case = TRUE))
+  all_water_uses <- str_detect(well_use, regex("\\ball\\s+water\\s+uses?\\b", ignore_case = TRUE))
+
+  current_use & (all_water_uses | str_detect(well_use,
+                                              regex("\\b(irrigat(?:e|ion)|landscap(?:e|ing)|lawn|garden(?:ing)?|pool|outdoors?|watering|fruit trees?|vegetable plants?)\\b", ignore_case = TRUE)))
+}
+
 survey_well_use <- survey %>%
-  transmute(well_use = str_to_lower(`My private well is used for: `)) %>%
+  transmute(well_use = str_to_lower(str_squish(`My private well is used for: `))) %>%
   filter(!is.na(well_use), well_use != "") %>%
-  mutate(drinking_use = str_detect(well_use, "drink|consum|cook"),
-         irrigation_use = str_detect(well_use, "irrig|lawn|garden|pool|outside|watering"),
-         draft_response = case_when(
-           drinking_use & irrigation_use ~ "Drinking and irrigation",
-           drinking_use ~ "Drinking only",
-           irrigation_use ~ "Irrigation only",
-           .default = "Other or unclear"),
-         response = case_when(well_use == "never drink well water" ~ "Other or unclear",
-                              well_use == "all house water but don't drink it" ~ "Other or unclear",
-                              well_use == "everything except drinking, for most people" ~ "Other or unclear",
-                              well_use == "i have a spring that was once used for drinking water" ~ "Other or unclear",
-                              well_use == "everything but drinking" ~ "Other or unclear",
-                              well_use == "not currently in use but desire to use for irrigation of vegetable garden and fruit trees
-" ~ "Other or unclear",
-                              well_use == "irrigation, organic gardening, showering, cooking, and more." ~ "Other or unclear",
-                              well_use == "ice making, showers, brushing, irrigation" ~ "Drinking and irrigation",
-                              well_use == "irrigation, consumable plants/veggies, small pool" ~ "Irrigation only",
-                              .default = draft_response)) %>%
+  mutate(consumption_use = is_consumption_use(well_use),
+         irrigation_use = is_irrigation_use(well_use),
+         response = case_when(
+           consumption_use & irrigation_use ~ "Consumption and irrigation/outdoor use",
+           consumption_use ~ "Consumption only",
+           irrigation_use ~ "Irrigation/outdoor use only",
+           .default = "Other or unclear")) %>%
   count(response, sort = TRUE) %>%
   mutate(response = factor(response, levels = rev(response)),
          n_label = str_c("n = ", n))
@@ -1024,12 +1034,11 @@ survey_for_mapping <- survey %>%
     `Has a sample of your well water been analyzed in the past year?` == "No" ~ FALSE,
     T ~ NA),
   drinking_use = case_when(
-    str_detect(`My private well is used for: `, regex("drink|consum|cook", ignore_case = TRUE)) ~ TRUE,
+    is_consumption_use(`My private well is used for: `) ~ TRUE,
     !is.na(`My private well is used for: `) ~ FALSE,
     T ~ NA),
   irrigation_use = case_when(
-    str_detect(`My private well is used for: `,
-               regex("irrig|lawn|garden|pool|outside", ignore_case = TRUE)) ~ TRUE,
+    is_irrigation_use(`My private well is used for: `) ~ TRUE,
     !is.na(`My private well is used for: `) ~ FALSE,
     T ~ NA),
   chemical_concern = case_when(
