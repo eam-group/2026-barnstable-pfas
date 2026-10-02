@@ -831,6 +831,8 @@ survey_sample_collection <- survey %>%
                regex("training|demonstration", ignore_case = TRUE)) ~ "Needs training/demonstration",
     str_detect(`Are you able to collect your own water sample or do you require assistance`,
                regex("need assistance", ignore_case = TRUE)) ~ "Needs assistance",
+               str_detect(`Are you able to collect your own water sample or do you require assistance`,
+               regex("need of assistance", ignore_case = TRUE)) ~ "Needs assistance",
     T ~ NA_character_
   )) %>%
   filter(!is.na(response)) %>%
