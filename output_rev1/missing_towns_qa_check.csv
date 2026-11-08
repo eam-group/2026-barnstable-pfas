@@ -1,0 +1,58 @@
+sample_num,sample_loc,State,Resample,source,sample_num_short,sample_loc_fix,Town
+G26005711-001,19 West Way,Massachusetts,NA,NA,G26005711,19 West Way,Mashpee
+G26005188-001,164 Cotuit Road,Massachusetts,NA,NA,G26005188,164 Cotuit Road,Barnstable
+G26005294-001,71 Maggie Lane,Massachusetts,NA,NA,G26005294,71 Maggie Lane,Barnstable
+G26005295-001,76 Nyes Neck Road East,Massachusetts,NA,NA,G26005295,76 Nyes Neck Road East,Barnstable
+G26005309-001,32 Old Toll Road,Massachusetts,NA,NA,G26005309,32 Old Toll Road,Barnstable
+G26005587-001,77 Williams Path,Massachusetts,NA,NA,G26005587,77 Williams Path,Barnstable
+G26005701-001,2140 Meetinghouse Way,Massachusetts,NA,NA,G26005701,2140 Meetinghouse Way,Barnstable
+G26005897-001,52 Deborah Drive,Massachusetts,NA,NA,G26005897,52 Deborah Drive,Barnstable
+G26005898-001,16 Wild Rose Lane,Massachusetts,NA,NA,G26005898,16 Wild Rose Lane,Barnstable
+G26006277-001,39 Salt Meadow Lane,Massachusetts,NA,NA,G26006277,39 Salt Meadow Lane,Barnstable
+G26006333-001,731 Cedar Street,Massachusetts,NA,NA,G26006333,731 Cedar Street,Barnstable
+G26006359-001,9 Five Corners Road,Massachusetts,NA,NA,G26006359,9 Five Corners Road,Barnstable
+G26006359-002,9 Five Corners Road,Massachusetts,NA,NA,G26006359,9 Five Corners Road,Barnstable
+G26006472-001,251 Nyes Neck Road,Massachusetts,NA,NA,G26006472,251 Nyes Neck Road,Barnstable
+G26005187-001,16 Great Island Road,Massachusetts,NA,NA,G26005187,16 Great Island Road,Sandwich
+G26005449-001,15 Scorton Marsh Road,Massachusetts,NA,NA,G26005449,15 Scorton Marsh Road,Sandwich
+G26005469-001,7 Jarves Street,Massachusetts,NA,NA,G26005469,7 Jarves Street,Sandwich
+G26005702-001,18 Captain Greaves Road,Massachusetts,NA,NA,G26005702,18 Captain Greaves Road,Sandwich
+G26005768-001,92 John Ewer Road,Massachusetts,NA,NA,G26005768,92 John Ewer Road,Sandwich
+G26005773-001,37 Moon Compass Lane,Massachusetts,NA,NA,G26005773,37 Moon Compass Lane,Sandwich
+G26006107-001,24 Captain Paine Road,Massachusetts,NA,NA,G26006107,24 Captain Paine Road,Sandwich
+G26006245-001,"144 Old County Road,",Massachusetts,NA,NA,G26006245,144 Old County Road,Sandwich
+G26006273-001,37 Discovery Hill Road,Massachusetts,NA,NA,G26006273,37 Discovery Hill Road,Sandwich
+G26006273-002,"37 Discovery Hill Road, East Sandwich",Massachusetts,NA,NA,G26006273,37 Discovery Hill Road,Sandwich
+G26006275-001,53 Carleton Drive,Massachusetts,NA,NA,G26006275,53 Carleton Drive,Sandwich
+G26006452-001,83 Great Hill Road,Massachusetts,NA,NA,G26006452,83 Great Hill Road,Sandwich
+G26006462-001,169 Route 6A,Massachusetts,NA,NA,G26006462,169 Route 6A,Sandwich
+G26006473-001,5 Tarragon Drive,Massachusetts,NA,NA,G26006473,5 Tarragon Drive,Sandwich
+G26005189-001,40 Frederick Road,Massachusetts,NA,NA,G26005189,40 Frederick Road,Falmouth
+G26005190-001,106 Ryder Road,Massachusetts,NA,NA,G26005190,106 Ryder Road,Falmouth
+G26005190-002,106 Ryder Road,Massachusetts,NA,NA,G26005190,106 Ryder Road,Falmouth
+G26004459-002,670 Massasoit Road,Massachusetts,NA,NA,G26004459,670 Massasoit Road,Eastham
+G26005283-001,165 Oak Leaf Road,Massachusetts,NA,NA,G26005283,165 Oak Leaf Road,Eastham
+G26005283-002,165 Oak Leaf Road,Massachusetts,NA,NA,G26005283,165 Oak Leaf Road,Eastham
+G26005724-001,25 Sparrow Road,Massachusetts,NA,NA,G26005724,25 Sparrow Road,Eastham
+G26006159-001,120 Thumpertown Road,Massachusetts,NA,NA,G26006159,120 Thumpertown Road,Eastham
+G26006159-002,120 Thumpertown Road,Massachusetts,NA,NA,G26006159,120 Thumpertown Road,Eastham
+G26003104-001,13 Josephs Road,Massachusetts,NA,NA,G26003104,13 Josephs Road,Truro
+G26006083-001,1 Town Hall Road,Massachusetts,NA,NA,G26006083,1 Town Hall Road,Truro
+G26006161-001,4 Pilgrims Path,Massachusetts,NA,NA,G26006161,4 Pilgrims Path,Truro
+G26006161-002,4 Pilgrims Path,Massachusetts,NA,NA,G26006161,4 Pilgrims Path,Truro
+G26002403-002,205 Delphi Path,Massachusetts,NA,NA,G26002403,205 Delphi Path,Wellfleet
+G26005269-001,70 Sandpiper Hill Road,Massachusetts,NA,NA,G26005269,70 Sandpiper Hill Road,Wellfleet
+G26005277-001,2 River Harbor Road,Massachusetts,NA,NA,G26005277,2 River Harbor Road,Wellfleet
+G26005720-001,96 Wigwam Street,Massachusetts,NA,NA,G26005720,96 Wigwam Street,Wellfleet
+G26005723-001,36 Silver Spring Road,Massachusetts,NA,NA,G26005723,36 Silver Spring Road,Wellfleet
+G26005982-001,206 Old Wharf Road,Massachusetts,NA,NA,G26005982,206 Old Wharf Road,Wellfleet
+G26006162-001,80 Knowles Dyer Road,Massachusetts,NA,NA,G26006162,80 Knowles Dyer Road,Wellfleet
+G26006207-001,41A Lecount Hollow Road,Massachusetts,NA,NA,G26006207,41A Lecount Hollow Road,Wellfleet
+G26006217-001,50 Steele Road,Massachusetts,NA,NA,G26006217,50 Steele Road,Wellfleet
+G26006217-002,50 Steele Road,Massachusetts,NA,NA,G26006217,50 Steele Road,Wellfleet
+G26006230-001,95 Clark Avenue,Massachusetts,NA,NA,G26006230,95 Clark Avenue,Wellfleet
+G26006302-001,330 Ocean View Drive,Massachusetts,NA,NA,G26006302,330 Ocean View Drive,Wellfleet
+G26006394-001,130 Kerouach Road,Massachusetts,NA,NA,G26006394,130 Kerouach Road,Wellfleet
+G26006397-001,44 Old Salt Lane,Massachusetts,NA,NA,G26006397,44 Old Salt Lane,Wellfleet
+G26006465-001,35 Noble Way,Massachusetts,NA,NA,G26006465,35 Noble Way,Wellfleet
+G26005722-001,51 Sea Meadow Lane,Massachusetts,NA,NA,G26005722,51 Sea Meadow Lane,Brewster
