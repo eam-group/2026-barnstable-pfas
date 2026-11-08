@@ -23,6 +23,7 @@ library(ggcorrplot)
 library(factoextra)
 library(sf)
 library(tmap)
+library(tidygeocoder)
 
 
 # set color palette
@@ -31,7 +32,19 @@ color_pal <- c("#0B1D51", "#725CAD", "#8CCDEB", "#FFE3A9", "#f5f1e9")
 
 #---- load data ----
 # lab data
-data <- read_csv(here::here("data", "Lab Data for GIS.csv")) 
+data <- read_csv(here::here("data", "Lab Data for GIS_updated20261016_v2.csv"))
+# new version as of 2026-10-16 has 440 observations
+
+# old lab data
+data_old <- read_csv(here::here("data", "Lab Data for GIS.csv"))
+
+# check
+setdiff(names(data), names(data_old)) # isc notes, several nitrate columns
+setdiff(names(data_old), names(data)) # town, state, resample
+length(unique(data$`Sample#`)) # 440
+length(unique(data_old$`Sample#`)) # 359
+length(unique(data$`Sample#`)) - length(unique(data_old$`Sample#`)) # 81 new rows
+# about some of these have duplicate samples (e.g., G26004975-001 and G26004975-002)
 
 # metadata
 meta <- read_xlsx(here::here("data", "Barnstable Water Quality notes.xlsx")) %>%
@@ -42,46 +55,138 @@ meta <- read_xlsx(here::here("data", "Barnstable Water Quality notes.xlsx")) %>%
 # survey data
 survey <- read_xlsx(here::here("data", "Barnstable_PrivateWellSampling_Survey.xlsx"))
 
-#--- reformat data ----
+
+# ---- reformat data ----
+# remove disqualified samples
+data_sel <- data %>%
+  filter(is.na(`ISC Notes`)) # removes samples that are disqualified (i.e., `ISC Notes` == "Disqualified (public water sample)")
+
+# new data on 2026-10-16 does not have a "Town", "State", "Resample" column
+# see if we can add that based on the old dataset
+# make a lookup
+data_old_lookup <- data_old %>%
+  select(sample_num = `Sample#`,
+         sample_loc_old = `Sample Location Name`,
+         Town,
+         State,
+         Resample) %>%
+  mutate(source = "original") %>%
+  distinct()
+  
 #pivot from wide data to long data - did not remove
-data_long <- data %>%
-  mutate(across(any_of(meta$`Name in .csv`), as.character),
-         sample_id = str_pad(as.character(seq(1, dim(data)[1], 1)),
-                             width = 4,
-                             side = "left",
-                             pad = "0")) %>%
-  select(`Client ID`, `Sample Location Name`, sample_id, Town, State, Resample, `Sample Date`,
+data_long <- data_sel %>%
+  mutate(across(any_of(meta$`Name in .csv`), as.character)) %>%
+  select(`Client ID`, `Sample Location Name`, `Sample Date`, `Sample#`,
          `Sample Time`, any_of(meta$`Name in .csv`)) %>%
   pivot_longer(cols = any_of(meta$`Name in .csv`),
                names_to = "Parameter_full",
                values_to = "Result") %>%
+  # qa break
   filter(!is.na(Result),
-         Result != "",
-         Parameter_full != "ROUTINE WELL TEST - Total Coliform") %>%
+         Result != "", # i think there are zero entries here - remove? (sheila)
+         Parameter_full != "ROUTINE WELL TEST - Total Coliform") %>% # i think there are zero entries here - remove? (sheila)
   #join with Matt's info
   left_join(meta, by = c("Parameter_full" = "Name in .csv")) %>%
   #set ND as 1/2 DL
   mutate(Flag = ifelse(Result == "ND", "ND", NA),
          #warning is for pH which has an MDL of NA
          Result = ifelse(Result == "ND", as.character(0.5*as.numeric(`Reporting Limit/MDL`)), Result),
-         Result = as.numeric(Result),
-         Town = case_when(sample_id == "0325" & is.na(Town) ~ "Mashpee", # fill in sample with missing town
-                          .default = Town)) %>%
+         Result = as.numeric(Result)) %>%
   rename(client_ID = `Client ID`,
+         sample_num = `Sample#`,
          sample_loc = `Sample Location Name`,
          date = `Sample Date`,
          time = `Sample Time`,
          param_abbrev = `Suggested Abbrev`,
          mdl = `Reporting Limit/MDL`,
          fed_threshold = `Federal threshold`,
-         ma_threshold = `MA state threshold`)
+         ma_threshold = `MA state threshold`) %>%
+  left_join(data_old_lookup, by = c("sample_num")) %>%
+  mutate(loc_flag = if_else(!is.na(sample_loc) & sample_loc == sample_loc_old, TRUE, FALSE))
+# warning is ok here some "Reporting Limit/MDL" column values are "NA"
+# so as.numeric("NA") will give coersion warning
+
+
+# ---- quality assurance checks ----
+# check unique sample numbers
+length(unique(data_long$sample_num)) # 417
+# raw data had 440 unique sample numbers
+# three samples removed because they were disqualified
+# why were rest of samples removed? (b/c na?)
+
+# check why samples were removed
+pre_wrangle_test <- data_sel |> select(sample_num = `Sample#`) |> distinct()
+post_wrangle_test <- data_long |> select(sample_num) |> distinct()
+diff_list <- setdiff(pre_wrangle_test$sample_num, post_wrangle_test$sample_num)
+removed_test <- data_sel |> filter(`Sample#` %in% diff_list)
+# looks like all of removed_test (except one row) are na values
+# 440 rows minus 3 disqualified rows minus 20 na rows = 417 rows, check!
+
+# run up to line with "qa break" comment above and check these
+# sum(is.na(data_long$Result)) # 6272
+# sum(data_long$Result == "", na.rm = TRUE) # 0
+# sum(data_long$Result == "ND", na.rm = TRUE) # 26789
+# sum(data_long$Parameter_full == "ROUTINE WELL TEST - Total Coliform", na.rm = TRUE) # 0
+
+# some sites have missing towns - need to ask matt and ian for these
+missing_towns_check <- data_long %>%
+  select(sample_num, sample_loc, Town, State, Resample, source) %>%
+  filter(is.na(State)) %>%
+  mutate(sample_num_short = str_split(sample_num, "-", simplify = TRUE)[, 1]) %>%
+  distinct() %>%
+  # distinct(sample_num_short, sample_loc, .keep_all = TRUE) %>%
+  arrange(sample_num)
 
 # check
-length(unique(data_long$sample_id))
-# 343 unique values, was originally 359
-# sample_id = 0002 was dropped b/c no all values were na
-length(unique(data$Town)) # 16 unique towns but this includes na value
-length(unique(data_long$Town)) # 15 unique towns b/c na value was fixed
+length(unique(missing_towns_check$sample_num)) # 77
+length(unique(missing_towns_check$sample_num_short)) # 67
+# there are about 10 sample_num values that have 001 and 002 (resamples)
+# G25005897-001 and G26001865-002 have no sample_loc value
+missing_test <- data_old |> filter(`Sample#` %in% missing_towns_check$sample_num) # 0
+
+
+# ---- add town into new data ----
+# load in town boundary data
+town_bounds_sf <- sf::st_read(dsn = here::here("data", "spatial_data", "TOWNSSURVEY_POLYM.shp"))
+
+# barnstable co bounds
+bs_towns_sf <- town_bounds_sf |>
+  filter(COUNTY == "BARNSTABLE") |>
+  mutate(Town = str_to_title(TOWN)) |>
+  select(Town)
+
+# check
+sf::st_crs(bs_towns_sf) # epsg = 26986 nad83 ma mainland
+
+# geocode addresses
+missing_towns_geocode <- missing_towns_check %>%
+  mutate(State = "Massachusetts",
+         sample_loc_fix = str_replace_all(string = sample_loc,
+                                          pattern = " - Influent|- Effluent|, East Sandwich|,", "")) %>%
+  geocode(street = sample_loc_fix, state = State)
+# this will take ~1 min
+  
+# finalize spatial data
+missing_towns_sf <- missing_towns_geocode %>%
+  filter(!is.na(lat)) %>%
+  select(-Town) %>%
+  st_as_sf(coords = c("long", "lat"), crs = 4326) %>%
+  st_transform(crs = st_crs(bs_towns_sf)) %>%
+  st_intersection(bs_towns_sf) 
+missing_towns_df <- missing_towns_sf %>%
+  st_drop_geometry()
+  
+# export
+write_csv(x = missing_towns_df,
+          file = here::here("output_rev1", "missing_towns_qa_check.csv"))
+
+# check
+# length(unique(data$Town)) # 16 unique towns but this includes na value
+# length(unique(data_long$Town)) # 15 unique towns b/c na value was fixed
+# 
+# mutate(Town = case_when(sample_num == "G25005680-001" ~ "Mashpee", # fill in sample with missing town
+#                         .default = Town))
+# stopped here 2026-11-08 (sheila)
 
 
 #---- stats table----
@@ -207,7 +312,7 @@ keep_list <- stats_by_family |>
 data_long_pca <- data_long |>
   filter(param_abbrev %in% keep_list$param_abbrev) |>
   filter(is.na(Flag)) |>
-  select(sample_id, Town, Result, param_abbrev) |>
+  select(sample_num, Town, Result, param_abbrev) |>
   mutate(Result_log10 = log10(Result))
 
 # check original result distributions
@@ -228,8 +333,8 @@ ggplot() +
 
 # make data wide for pca
 data_wide_pca <- data_long_pca |>
-  select(sample_id, param_abbrev, Result_log10) |>
-  pivot_wider(id_cols = sample_id,
+  select(sample_num, param_abbrev, Result_log10) |>
+  pivot_wider(id_cols = sample_num,
               names_from = param_abbrev,
               values_from = Result_log10)
 
@@ -247,9 +352,9 @@ keep_list_v2 <- c("Conductance", "Nitrate", "pH", "PFOS", "PFOA")
 
 # make data wide again
 data_wide_pca_v2 <- data_long_pca |>
-  select(sample_id, Town, param_abbrev, Result_log10) |>
+  select(sample_num, Town, param_abbrev, Result_log10) |>
   filter(param_abbrev %in% keep_list_v2) |>
-  pivot_wider(id_cols = sample_id:Town,
+  pivot_wider(id_cols = sample_num:Town,
               names_from = param_abbrev,
               values_from = Result_log10)
 
@@ -259,7 +364,7 @@ nrow(data_wide_pca_v2) # 319 (original was 325)
 mean(complete.cases(data_wide_pca_v2)) # 0.2695925
 
 # explore data first
-test = data_wide_pca_v2 |> na.omit() |> select(-sample_id, -Town)
+test = data_wide_pca_v2 |> na.omit() |> select(-sample_num, -Town)
 data_corr_matrix <- cor(scale(test))
 ggcorrplot(data_corr_matrix,
            hc.order = TRUE,
@@ -277,7 +382,7 @@ data_wide_pca_fin <- data_wide_pca_v2 |>
 unique(data_wide_pca_fin$Town)
 
 # pca analysis
-barnstable_pca_fit <- prcomp(x = data_wide_pca_fin |> select(-sample_id, -Town),
+barnstable_pca_fit <- prcomp(x = data_wide_pca_fin |> select(-sample_num, -Town),
                              center = TRUE,
                              scale. = TRUE)
 # center = TRUE subtracts the mean
@@ -349,7 +454,7 @@ ggsave("output/pca_plot_cos2.jpg")
 
 # data for ros
 data_long_ros <- data_long |>
-  select(sample_id, Town, Result:Flag) |>
+  select(sample_num, Town, Result:Flag) |>
   mutate(censored = case_when(Flag == "ND" ~ TRUE,
                               .default = FALSE))
 
@@ -366,7 +471,7 @@ data_long_ros_nds_updated <- data_long_ros |>
   mutate(Result_updated = case_when(Flag == "ND" ~ estimated,
                                     .default = Result)) |>
   filter(censored == "TRUE") |>
-  select(sample_id, param_abbrev, Result, Result_updated) |>
+  select(sample_num, param_abbrev, Result, Result_updated) |>
   pivot_longer(cols = c(Result, Result_updated),
                names_to = "result_type",
                values_to = "result")
@@ -418,9 +523,9 @@ keep_list_v3 <- c("Conductance", "Nitrate", "pH", "PFOS", "PFOA")
 # join spatial data
 data_sf <- data_long |>
   filter(is.na(Flag)) |>
-  select(sample_id, Town, param_abbrev, Result) |>
+  select(sample_num, Town, param_abbrev, Result) |>
   filter(param_abbrev %in% keep_list_v3) |>
-  pivot_wider(id_cols = sample_id:Town,
+  pivot_wider(id_cols = sample_num:Town,
               names_from = param_abbrev,
               values_from = Result) |>
   na.omit() |>
@@ -451,9 +556,9 @@ tm_shape(data_sf) +
 # matt requested map of pfas6
 pfas6_data_sf <- data_long |>
   filter(is.na(Flag)) |>
-  select(sample_id, Town, param_abbrev, Result) |>
+  select(sample_num, Town, param_abbrev, Result) |>
   filter(param_abbrev %in% "PFAS6 (Sum)") |>
-  pivot_wider(id_cols = sample_id:Town,
+  pivot_wider(id_cols = sample_num:Town,
               names_from = param_abbrev,
               values_from = Result) |>
   # na.omit() |>
@@ -478,9 +583,9 @@ keep_list_v4 <- c("Conductance", "Nitrate", "pH", "PFOS", "PFOA", "PFAS6 (Sum)",
 
 # make data wide again
 data_wide_pca_v3 <- data_long_pca |>
-  select(sample_id, Town, param_abbrev, Result_log10) |>
+  select(sample_num, Town, param_abbrev, Result_log10) |>
   filter(param_abbrev %in% keep_list_v4) |>
-  pivot_wider(id_cols = sample_id:Town,
+  pivot_wider(id_cols = sample_num:Town,
               names_from = param_abbrev,
               values_from = Result_log10)
 
@@ -490,7 +595,7 @@ nrow(data_wide_pca_v3) # 319 (was 325 originally)
 mean(complete.cases(data_wide_pca_v3)) # 0.1567398
 
 # explore data first
-test = data_wide_pca_v3 |> na.omit() |> select(-sample_id, -Town)
+test = data_wide_pca_v3 |> na.omit() |> select(-sample_num, -Town)
 data_corr_matrix <- cor(scale(test))
 ggcorrplot(data_corr_matrix,
            hc.order = TRUE,
@@ -508,7 +613,7 @@ data_wide_pca_redo <- data_wide_pca_v3 |>
 unique(data_wide_pca_redo$Town)
 
 # pca analysis
-barnstable_pca_fit_redo <- prcomp(x = data_wide_pca_redo |> select(-sample_id, -Town),
+barnstable_pca_fit_redo <- prcomp(x = data_wide_pca_redo |> select(-sample_num, -Town),
                              center = TRUE,
                              scale. = TRUE)
 # center = TRUE subtracts the mean
@@ -560,9 +665,9 @@ keep_list_v5 <- c("Nitrate", "pH", "PFOS", "PFOA", "PFAS6 (Sum)", "Sodium")
 
 # make data wide again
 data_wide_pca_v4 <- data_long_pca |>
-  select(sample_id, Town, param_abbrev, Result_log10) |>
+  select(sample_num, Town, param_abbrev, Result_log10) |>
   filter(param_abbrev %in% keep_list_v5) |>
-  pivot_wider(id_cols = sample_id:Town,
+  pivot_wider(id_cols = sample_num:Town,
               names_from = param_abbrev,
               values_from = Result_log10)
 
@@ -572,7 +677,7 @@ nrow(data_wide_pca_v4) # 319 (was 325 originally)
 mean(complete.cases(data_wide_pca_v4)) # 0.1567398
 
 # explore data first
-test = data_wide_pca_v4 |> na.omit() |> select(-sample_id, -Town)
+test = data_wide_pca_v4 |> na.omit() |> select(-sample_num, -Town)
 data_corr_matrix <- cor(scale(test))
 ggcorrplot(data_corr_matrix,
            hc.order = TRUE,
@@ -590,7 +695,7 @@ data_wide_pca_redo <- data_wide_pca_v4 |>
 unique(data_wide_pca_redo$Town)
 
 # pca analysis
-barnstable_pca_fit_redo <- prcomp(x = data_wide_pca_redo |> select(-sample_id, -Town),
+barnstable_pca_fit_redo <- prcomp(x = data_wide_pca_redo |> select(-sample_num, -Town),
                                   center = TRUE,
                                   scale. = TRUE)
 # center = TRUE subtracts the mean
