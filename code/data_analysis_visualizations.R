@@ -181,16 +181,106 @@ write_csv(x = missing_towns_df,
           file = here::here("output_rev1", "missing_towns_qa_check.csv"))
 
 # check
-# length(unique(data$Town)) # 16 unique towns but this includes na value
-# length(unique(data_long$Town)) # 15 unique towns b/c na value was fixed
-# 
-# mutate(Town = case_when(sample_num == "G25005680-001" ~ "Mashpee", # fill in sample with missing town
-#                         .default = Town))
+length(unique(data$Town)) # 16 unique towns but this includes na value
+length(unique(data_long$Town)) # 15 unique towns b/c na value was fixed
+
+mutate(Town = case_when(sample_num == "G25005680-001" ~ "Mashpee", # fill in sample with missing town
+                        .default = Town))
 # stopped here 2026-11-08 (sheila)
+
+survey_address <- survey %>% 
+  transmute(sample_loc = paste0(`Street Number`, " ", `Street Name`),
+            town_survey = `City/Town`)
+
+
+data_long_townupdate <- data_long %>%
+  mutate(Town = case_when(!is.na(Town) ~
+                            Town,
+                          sample_loc %in% c("80 Somerset",
+                                            "100 Old Chequessett Neck Rd",
+                                            "205 Delphi Path",
+                                            "70 Sandpiper Hill Road",
+                                            "2 River Harbor Road",
+                                            "96 Wigwam Street",
+                                            "36 Silver Spring Road",
+                                            "206 Old Wharf Road",
+                                            "80 Knowles Dyer Road",
+                                            "41A Lecount Hollow Road",
+                                            "50 Steele Road",
+                                            "95 Clark Avenue",
+                                            "330 Ocean View Drive",
+                                            "130 Kerouach Road",
+                                            "44 Old Salt Lane",
+                                            "35 Noble Way",
+                                            "30 Somerset Avenue") ~
+                            "Wellfleet",
+                          sample_loc %in% c("15 Fisher Point Road",
+                                            "51 Sea Meadow Lane") ~
+                            "Brewster",
+                          sample_loc %in% c("7 Weather Vane Lane",
+                                            "164 Cotuit Road",
+                                            "16 Great Island Road",
+                                            "15 Scorton Marsh Road",
+                                            "7 Jarves Street",
+                                            "18 Captain Greaves Road",
+                                            "92 John Ewer Road",
+                                            "37 Moon Compass Lane",
+                                            "24 Captain Paine Road",
+                                            "144 Old County Road,",
+                                            "37 Discovery Hill Road",
+                                            "37 Discovery Hill Road, East Sandwich",
+                                            "53 Carleton Drive",
+                                            "83 Great Hill Road",
+                                            "5 Tarragon Drive",
+                                            "16 Putting Green Circle",
+                                            "15 Village Drive") ~
+                            "Sandwich",
+                          sample_loc %in% c("245 Aunt Helens Way",
+                                            "670 Massasoit Road",
+                                            "165 Oak Leaf Road",
+                                            "25 Sparrow Road",
+                                            "120 Thumpertown Road",
+                                            "20 Bow Road",
+                                            "10 Sullivan Lane",
+                                            "30 Meadow Drive") ~
+                            "Eastham",
+                          sample_loc == "19 West Way" ~
+                            "Mashpee",
+                          sample_loc %in% c("71 Maggie Lane",
+                                            "76 Nyes Neck Road East",
+                                            "32 Old Toll Road",
+                                            "77 Williams Path",
+                                            "2140 Meetinghouse Way",
+                                            "52 Deborah Drive",
+                                            "16 Wild Rose Lane",
+                                            "39 Salt Meadow Lane",
+                                            "731 Cedar Street",
+                                            "9 Five Corners Road",
+                                            "251 Nyes Neck Road",
+                                            "169 Route 6A",
+                                            "195 Falmouth Road 13F",
+                                            "109 School Street",
+                                            "33 Spruce Street - Influent",
+                                            "33 Spruce Street- Effluent",
+                                            "71 Spruce Street",
+                                            "1106 Main Street",
+                                            "241 Maple Street",
+                                            "45 Church Street") ~
+                            "Barnstable",
+                          sample_loc %in% c("40 Frederick Road",
+                                            "106 Ryder Road") ~
+                            "Falmouth",
+                          sample_loc %in% c("13 Josephs Road",
+                                            "1 Town Hall Road",
+                                            "4 Pilgrims Path") ~
+                            "Truro",
+                          sample_loc %in% c("13 2nd Street") ~
+                            "Harwich",
+                          T ~ NA_character_))
 
 
 #---- stats table----
-stats_by_family <- data_long %>%
+stats_by_family <- data_long_townupdate %>%
   group_by(Family, param_abbrev) %>%
   summarize(n_samples = n(),
             n_nds = sum(Flag == "ND", na.rm = T),
@@ -205,7 +295,7 @@ stats_by_family <- data_long %>%
 
 write_csv(stats_by_family, "output/stats_by_family.csv")
 
-stats_by_town <- data_long %>%
+stats_by_town <- data_long_townupdate %>%
   group_by(Town, Family, param_abbrev) %>%
   summarize(n_samples = n(),
             n_nds = sum(Flag == "ND", na.rm = T),
@@ -224,13 +314,13 @@ write_csv(stats_by_town, "output/stats_by_town.csv")
 #---- boxplots ----
 #PFAS
 ggplot() + 
-  geom_boxplot(data = subset(data_long, Family == "PFAS" & is.na(Flag)),
+  geom_boxplot(data = subset(data_long_townupdate, Family == "PFAS" & is.na(Flag)),
                aes(x = Town, y = Result),
                outliers = F) + 
-  geom_hline(data = subset(data_long, Family == "PFAS" & is.na(Flag)),
+  geom_hline(data = subset(data_long_townupdate, Family == "PFAS" & is.na(Flag)),
              aes(yintercept = fed_threshold, color = "Federal"),
              linewidth = 1.2) +
-  geom_hline(data = subset(data_long, Family == "PFAS" & is.na(Flag)),
+  geom_hline(data = subset(data_long_townupdate, Family == "PFAS" & is.na(Flag)),
              aes(yintercept = ma_threshold, color = "MA"),
              linewidth = 1.2) +
   theme_bw() + 
@@ -246,7 +336,7 @@ ggsave("output/boxplot_pfas.jpg", width = 10, height = 8, dpi = 200)
 
 #VOC
 ggplot() + 
-  geom_boxplot(data = subset(data_long, Family == "VOC" & is.na(Flag)),
+  geom_boxplot(data = subset(data_long_townupdate, Family == "VOC" & is.na(Flag) & !is.na(Town)),
                aes(x = Town, y = Result),
                outliers = F) + 
   theme_bw() + 
@@ -259,7 +349,7 @@ ggsave("output/boxplot_voc.jpg", width = 8, height = 7, dpi = 200)
 
 #Well
 ggplot() + 
-  geom_boxplot(data = subset(data_long, Family == "Routine Well Test" & is.na(Flag)),
+  geom_boxplot(data = subset(data_long_townupdate, Family == "Routine Well Test" & is.na(Flag) & !is.na(Town)),
                aes(x = Town, y = Result),
                outliers = F) + 
   theme_bw() + 
@@ -271,7 +361,7 @@ ggsave("output/boxplot_well.jpg", width = 8, height = 7, dpi = 200)
 
 
 #----pfo_ vs conductance----
-data_4_wide_figs <- data_long %>% 
+data_4_wide_figs <- data_long_townupdate %>% 
   filter(param_abbrev %in% c("PFOS", "PFOA", "Conductance")) %>%
   filter(!is.na(Result)) %>%
   filter(is.na(Flag)) %>%
@@ -309,7 +399,7 @@ keep_list <- stats_by_family |>
 
 # data for pca
 # leave out nc values for now
-data_long_pca <- data_long |>
+data_long_pca <- data_long_townupdate |>
   filter(param_abbrev %in% keep_list$param_abbrev) |>
   filter(is.na(Flag)) |>
   select(sample_num, Town, Result, param_abbrev) |>
@@ -453,7 +543,7 @@ ggsave("output/pca_plot_cos2.jpg")
 # where each non-detect observation probably belongs
 
 # data for ros
-data_long_ros <- data_long |>
+data_long_ros <- data_long_townupdate |>
   select(sample_num, Town, Result:Flag) |>
   mutate(censored = case_when(Flag == "ND" ~ TRUE,
                               .default = FALSE))
@@ -521,7 +611,7 @@ tm_shape(bs_co_bounds_sf) +
 keep_list_v3 <- c("Conductance", "Nitrate", "pH", "PFOS", "PFOA")
 
 # join spatial data
-data_sf <- data_long |>
+data_sf <- data_long_townupdate |>
   filter(is.na(Flag)) |>
   select(sample_num, Town, param_abbrev, Result) |>
   filter(param_abbrev %in% keep_list_v3) |>
@@ -551,10 +641,10 @@ tm_shape(data_sf) +
   tm_compass() +
   tm_scalebar()
 
-# can do more digging if matt wants to go in this direction more
+ # can do more digging if matt wants to go in this direction more
 
 # matt requested map of pfas6
-pfas6_data_sf <- data_long |>
+pfas6_data_sf <- data_long_townupdate |>
   filter(is.na(Flag)) |>
   select(sample_num, Town, param_abbrev, Result) |>
   filter(param_abbrev %in% "PFAS6 (Sum)") |>
@@ -602,7 +692,7 @@ ggcorrplot(data_corr_matrix,
            type = "lower",
            lab = TRUE)
 
-ggsave("output/pca_corr_plot_v2.jpg")
+ ggsave("output/pca_corr_plot_v2.jpg")
 # pfos and pfoa look most correlated with conductance
 
 # final data tidying
@@ -752,6 +842,10 @@ survey_plot_theme <- theme_bw() +
 # breakdown by town
 survey_by_town <- survey %>%
   transmute(response = str_squish(`City/Town`)) %>%
+  mutate(response = case_when(response == "East Sandwich" ~ "Sandwich",
+                              response == "South wellfleet" ~ "Wellfleet",
+                              response == "West Barnstable" ~ "Barnstable",
+                              T ~ response)) %>%
   filter(!is.na(response), response != "") %>%
   count(response, sort = TRUE) %>%
   mutate(response = case_when(response == "hyannis" ~ "Hyannis",
