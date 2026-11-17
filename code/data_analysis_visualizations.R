@@ -300,7 +300,7 @@ setdiff(town_order, unique(data_long_townupdate$Town)) # no diffs, ok
 
 #---- stats table----
 # stats by family
-# appendix f in report
+# appendix f in the report
 stats_by_family <- data_long_townupdate %>%
   group_by(Family, param_abbrev) %>%
   summarize(n_samples = n(),
@@ -315,7 +315,8 @@ stats_by_family <- data_long_townupdate %>%
             .groups = "drop")
 
 # export
-write_csv(stats_by_family, "output/stats_by_family.csv")
+# write_csv(stats_by_family, "output/stats_by_family.csv")
+write_csv(stats_by_family, "output/appendix_f.csv")
 
 # stats of param by town
 stats_by_town <- data_long_townupdate %>%
@@ -335,7 +336,7 @@ stats_by_town <- data_long_townupdate %>%
 write_csv(stats_by_town, "output/stats_by_town.csv")
 
 # stats for well samples
-# table 9-1 in report
+# table 9-1 in the report
 sel_well_compounds_list <-c("Conductance", "Copper", "Iron", "Manganese", "Nitrate", "Sodium", "pH")
 sel_well_stats <- data_long_townupdate %>%
   filter(Family == "Routine Well Test" & param_abbrev %in% sel_well_compounds_list) %>%
@@ -353,18 +354,20 @@ sel_well_stats <- data_long_townupdate %>%
             .groups = "drop")
 
 # export
-write_csv(selpfas_stats, "output/sel_well_stats.csv")
+# write_csv(selpfas_stats, "output/sel_well_stats.csv")
+write_csv(selpfas_stats, "output/table_9-1.csv")
 
 # stats for pfas6 sum by town
-# table 9-2 in report
+# table 9-2 in the report
 pfas6sum_stats_by_town <- stats_by_town %>%
   filter(param_abbrev == "PFAS6 (Sum)")
 
 # export
-write_csv(pfas6sum_stats_by_town, "output/pfas6sum_stats_by_town.csv")
+# write_csv(pfas6sum_stats_by_town, "output/pfas6sum_stats_by_town.csv")
+write_csv(pfas6sum_stats_by_town, "output/table_9-2.csv")
 
 # stats for select pfas compounds
-# table 9-3 in report
+# table 9-3 in the report
 sel_pfas_compounds_list <-c("PFAS6 (Sum)", "PFOS", "PFOA", "PFNA", "PFDA", "HFPO-DA", "PFBS", "PFHxA", "PFHxS")
 selpfas_stats <- data_long_townupdate %>%
   filter(Family == "PFAS" & param_abbrev %in% sel_pfas_compounds_list) %>%
@@ -382,12 +385,13 @@ selpfas_stats <- data_long_townupdate %>%
             .groups = "drop")
 
 # export
-write_csv(selpfas_stats, "output/selpfas_stats_by_town.csv")
+# write_csv(selpfas_stats, "output/selpfas_stats_by_town.csv")
+write_csv(selpfas_stats, "output/table_9-3.csv")
 
 
 #---- boxplots ----
 #PFAS
-# figure 9-11 in report
+# figure 9-11 in the report
 ggplot() + 
   geom_boxplot(data = subset(data_long_townupdate, Family == "PFAS" & is.na(Flag)),
                aes(x = Town, y = Result),
@@ -407,10 +411,11 @@ ggplot() +
         strip.background = element_rect(fill = color_pal[5]),
         legend.position = "top")
 
-ggsave("output/boxplot_pfas.jpg", width = 10, height = 8, dpi = 200)
+# ggsave("output/boxplot_pfas.jpg", width = 10, height = 8, dpi = 200)
+ggsave("output/figure_9-11.jpg", width = 10, height = 8, dpi = 200)
 
 #VOC
-# figure e-5 in report
+# figure e-5 in the report
 ggplot() + 
   geom_boxplot(data = subset(data_long_townupdate, Family == "VOC" & is.na(Flag) & !is.na(Town)),
                aes(x = Town, y = Result),
@@ -420,11 +425,12 @@ ggplot() +
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1),
         strip.background = element_rect(fill = color_pal[5]))
 
-ggsave("output/boxplot_voc.jpg", width = 8, height = 7, dpi = 200)
+# ggsave("output/boxplot_voc.jpg", width = 8, height = 7, dpi = 200)
+ggsave("output/figure_e-5.jpg", width = 8, height = 7, dpi = 200)
 
 
 # routine well samples
-# figure 9-1 in report
+# figure 9-1 in the report
 ggplot() + 
   geom_boxplot(data = subset(data_long_townupdate, Family == "Routine Well Test" & is.na(Flag) & !is.na(Town)),
                aes(x = Town, y = Result),
@@ -434,7 +440,8 @@ ggplot() +
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1),
         strip.background = element_rect(fill = color_pal[5]))
 
-ggsave("output/boxplot_well.jpg", width = 8, height = 7, dpi = 200)
+# ggsave("output/boxplot_well.jpg", width = 8, height = 7, dpi = 200)
+ggsave("output/figure_9-1.jpg", width = 8, height = 7, dpi = 200)
 
 
 #----pfo_ vs conductance----
@@ -582,7 +589,6 @@ ggsave("output/pca_plot.jpg")
 #           choice = "var",
 #           axes = 1:2)
 
-# 
 fviz_pca_var(barnstable_pca_fit,
              col.var = "cos2",
              gradient.cols = rev(c(color_pal[1], color_pal[3], color_pal[5])),
@@ -769,8 +775,9 @@ ggcorrplot(data_corr_matrix,
            type = "lower",
            lab = TRUE)
 
-# figure 9-12 in report
-ggsave("output/pca_corr_plot_v2.jpg")
+# figure 9-12 in the report
+# ggsave("output/pca_corr_plot_v2.jpg")
+ggsave("output/figure_9-12.jpg")
 # pfos and pfoa look most correlated with conductance
 
 # final data tidying
@@ -809,7 +816,8 @@ fviz_pca_var(barnstable_pca_fit_redo,
              title = "")
 
 # figure 9-13 in the report
-ggsave("output/pca_plot_v2.jpg")
+# ggsave("output/pca_plot_v2.jpg")
+ggsave("output/figure_9-13.jpg")
 # fviz_cos2(barnstable_pca_fit_redo,
 #           choice = "var",
 #           axes = 1:2)
