@@ -15,6 +15,7 @@ library(dplyr)
 library(readr)
 library(tidyr)
 library(stringr)
+library(forcats)
 library(here)
 library(readxl)
 library(ggplot2)
@@ -145,7 +146,7 @@ length(unique(missing_towns_check$sample_num_short)) # 67
 missing_test <- data_old |> filter(`Sample#` %in% missing_towns_check$sample_num) # 0
 
 
-# ---- add town into new data ----
+# ---- exploration into missing town data ----
 # load in town boundary data
 town_bounds_sf <- sf::st_read(dsn = here::here("data", "spatial_data", "TOWNSSURVEY_POLYM.shp"))
 
@@ -172,27 +173,37 @@ missing_towns_sf <- missing_towns_geocode %>%
   select(-Town) %>%
   st_as_sf(coords = c("long", "lat"), crs = 4326) %>%
   st_transform(crs = st_crs(bs_towns_sf)) %>%
-  st_intersection(bs_towns_sf) 
+  st_intersection(bs_towns_sf)
+
+# convert to dataframe
 missing_towns_df <- missing_towns_sf %>%
   st_drop_geometry()
   
 # export
 write_csv(x = missing_towns_df,
-          file = here::here("output_rev1", "missing_towns_qa_check.csv"))
+          file = here::here("output", "missing_towns_qa_check.csv"))
+# sent this to ian to get his input on the information that's missing and whether
+# towns were assigned properly. he responded with confirmed assignments. (sheila)
 
 # check
-length(unique(data$Town)) # 16 unique towns but this includes na value
-length(unique(data_long$Town)) # 15 unique towns b/c na value was fixed
+length(unique(data_old$Town)) # 16 unique towns but this includes na value
+length(unique(data_long$Town)) # 16, looks ok
+sort(unique(data_old$Town))
+sort(unique(data_long$Town))
 
-mutate(Town = case_when(sample_num == "G25005680-001" ~ "Mashpee", # fill in sample with missing town
-                        .default = Town))
-# stopped here 2026-11-08 (sheila)
+# get address
+# survey_address <- survey %>% 
+#   transmute(sample_loc = paste0(`Street Number`, " ", `Street Name`),
+#             town_survey = `City/Town`)
+# mutate(Town = case_when(sample_num == "G25005680-001" ~ "Mashpee", # fill in sample with missing town
+#                         .default = Town))
 
-survey_address <- survey %>% 
-  transmute(sample_loc = paste0(`Street Number`, " ", `Street Name`),
-            town_survey = `City/Town`)
 
+# ---- add town into revised data ----
+# town order (client request)
+town_order <- c("Bourne", "Sandwich", "Mashpee", "Falmouth", "Barnstable", "Yarmouth", "Dennis", "Harwich", "Brewster", "Chatham", "Orleans", "Eastham", "Wellfleet", "Truro", "Provincetown")
 
+# fix town names in revised data
 data_long_townupdate <- data_long %>%
   mutate(Town = case_when(!is.na(Town) ~
                             Town,
@@ -276,10 +287,20 @@ data_long_townupdate <- data_long %>%
                             "Truro",
                           sample_loc %in% c("13 2nd Street") ~
                             "Harwich",
-                          T ~ NA_character_))
+                          T ~ NA_character_)) %>%
+  mutate(param_label = paste0(param_abbrev, " (", Units, ")"),
+         Town = fct_relevel(Town, town_order))
+
+# check
+length(unique(data_long_townupdate$Town)) # 15
+sort(unique(data_long_townupdate$Town))
+setdiff(unique(data_long_townupdate$Town), town_order) # no diffs, ok
+setdiff(town_order, unique(data_long_townupdate$Town)) # no diffs, ok
 
 
 #---- stats table----
+# stats by family
+# appendix f in report
 stats_by_family <- data_long_townupdate %>%
   group_by(Family, param_abbrev) %>%
   summarize(n_samples = n(),
@@ -293,8 +314,10 @@ stats_by_family <- data_long_townupdate %>%
             max = max(Result),
             .groups = "drop")
 
+# export
 write_csv(stats_by_family, "output/stats_by_family.csv")
 
+# stats of param by town
 stats_by_town <- data_long_townupdate %>%
   group_by(Town, Family, param_abbrev) %>%
   summarize(n_samples = n(),
@@ -308,11 +331,63 @@ stats_by_town <- data_long_townupdate %>%
             max = max(Result),
             .groups = "drop")
 
+# export
 write_csv(stats_by_town, "output/stats_by_town.csv")
+
+# stats for well samples
+# table 9-1 in report
+sel_well_compounds_list <-c("Conductance", "Copper", "Iron", "Manganese", "Nitrate", "Sodium", "pH")
+sel_well_stats <- data_long_townupdate %>%
+  filter(Family == "Routine Well Test" & param_abbrev %in% sel_well_compounds_list) %>%
+  mutate(param_abbrev = fct_relevel(param_abbrev, sel_well_compounds_list)) %>%
+  group_by(param_abbrev) %>%
+  summarize(n_samples = n(),
+            n_nds = sum(Flag == "ND", na.rm = T),
+            perc_nds = round(n_nds/n_samples * 100, 1),
+            min = min(Result),
+            quant_25 = quantile(Result, 0.25),
+            median = median(Result),
+            mean = mean(Result),
+            quant_75 = quantile(Result, 0.75),
+            max = max(Result),
+            .groups = "drop")
+
+# export
+write_csv(selpfas_stats, "output/sel_well_stats.csv")
+
+# stats for pfas6 sum by town
+# table 9-2 in report
+pfas6sum_stats_by_town <- stats_by_town %>%
+  filter(param_abbrev == "PFAS6 (Sum)")
+
+# export
+write_csv(pfas6sum_stats_by_town, "output/pfas6sum_stats_by_town.csv")
+
+# stats for select pfas compounds
+# table 9-3 in report
+sel_pfas_compounds_list <-c("PFAS6 (Sum)", "PFOS", "PFOA", "PFNA", "PFDA", "HFPO-DA", "PFBS", "PFHxA", "PFHxS")
+selpfas_stats <- data_long_townupdate %>%
+  filter(Family == "PFAS" & param_abbrev %in% sel_pfas_compounds_list) %>%
+  mutate(param_abbrev = fct_relevel(param_abbrev, sel_pfas_compounds_list)) %>%
+  group_by(param_abbrev) %>%
+  summarize(n_samples = n(),
+            n_nds = sum(Flag == "ND", na.rm = T),
+            perc_nds = round(n_nds/n_samples * 100, 1),
+            min = min(Result),
+            quant_25 = quantile(Result, 0.25),
+            median = median(Result),
+            mean = mean(Result),
+            quant_75 = quantile(Result, 0.75),
+            max = max(Result),
+            .groups = "drop")
+
+# export
+write_csv(selpfas_stats, "output/selpfas_stats_by_town.csv")
 
 
 #---- boxplots ----
 #PFAS
+# figure 9-11 in report
 ggplot() + 
   geom_boxplot(data = subset(data_long_townupdate, Family == "PFAS" & is.na(Flag)),
                aes(x = Town, y = Result),
@@ -324,7 +399,7 @@ ggplot() +
              aes(yintercept = ma_threshold, color = "MA"),
              linewidth = 1.2) +
   theme_bw() + 
-  facet_wrap(~param_abbrev, scales = "free_y", nrow = 4) + 
+  facet_wrap(~param_label, scales = "free_y", nrow = 4) + 
   scale_color_manual(name = "Threshold",
                      values = c("Federal" = color_pal[1],
                                 "MA" = color_pal[2])) + 
@@ -335,25 +410,27 @@ ggplot() +
 ggsave("output/boxplot_pfas.jpg", width = 10, height = 8, dpi = 200)
 
 #VOC
+# figure e-5 in report
 ggplot() + 
   geom_boxplot(data = subset(data_long_townupdate, Family == "VOC" & is.na(Flag) & !is.na(Town)),
                aes(x = Town, y = Result),
                outliers = F) + 
   theme_bw() + 
-  facet_wrap(~param_abbrev, scales = "free_y") + 
+  facet_wrap(~param_label, scales = "free_y") + 
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1),
         strip.background = element_rect(fill = color_pal[5]))
 
 ggsave("output/boxplot_voc.jpg", width = 8, height = 7, dpi = 200)
 
 
-#Well
+# routine well samples
+# figure 9-1 in report
 ggplot() + 
   geom_boxplot(data = subset(data_long_townupdate, Family == "Routine Well Test" & is.na(Flag) & !is.na(Town)),
                aes(x = Town, y = Result),
                outliers = F) + 
   theme_bw() + 
-  facet_wrap(~param_abbrev, scales = "free_y") + 
+  facet_wrap(~param_label, scales = "free_y") + 
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1),
         strip.background = element_rect(fill = color_pal[5]))
 
@@ -680,9 +757,9 @@ data_wide_pca_v3 <- data_long_pca |>
               values_from = Result_log10)
 
 # check for complete rows
-sum(complete.cases(data_wide_pca_v3)) # 50 complete rows...
-nrow(data_wide_pca_v3) # 319 (was 325 originally)
-mean(complete.cases(data_wide_pca_v3)) # 0.1567398
+sum(complete.cases(data_wide_pca_v3)) # 74 complete rows...
+nrow(data_wide_pca_v3) # 384 (was 325 originally)
+mean(complete.cases(data_wide_pca_v3)) # 0.1927083
 
 # explore data first
 test = data_wide_pca_v3 |> na.omit() |> select(-sample_num, -Town)
@@ -692,7 +769,8 @@ ggcorrplot(data_corr_matrix,
            type = "lower",
            lab = TRUE)
 
- ggsave("output/pca_corr_plot_v2.jpg")
+# figure 9-12 in report
+ggsave("output/pca_corr_plot_v2.jpg")
 # pfos and pfoa look most correlated with conductance
 
 # final data tidying
@@ -730,6 +808,7 @@ fviz_pca_var(barnstable_pca_fit_redo,
              repel = TRUE,
              title = "")
 
+# figure 9-13 in the report
 ggsave("output/pca_plot_v2.jpg")
 # fviz_cos2(barnstable_pca_fit_redo,
 #           choice = "var",
