@@ -297,6 +297,10 @@ sort(unique(data_long_townupdate$Town))
 setdiff(unique(data_long_townupdate$Town), town_order) # no diffs, ok
 setdiff(town_order, unique(data_long_townupdate$Town)) # no diffs, ok
 
+# export for qa checks (ian and tate requested)
+write_csv(x = data_long_townupdate,
+          file = here::here("output", "barnstable_pfas_data_long_townupdate.csv"))
+
 
 #---- stats table----
 # stats by family
